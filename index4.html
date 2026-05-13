@@ -1,0 +1,1881 @@
+bash
+
+cat > /mnt/user-data/outputs/social_upbringing_app.html << 'HTMLEOF'
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تنشئة الطفل وحاجاته - الفصل الثاني</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+
+  :root {
+    --teal: #00BFA5;
+    --teal-light: #E0F7FA;
+    --orange: #FF6F00;
+    --orange-light: #FFF3E0;
+    --purple: #7C4DFF;
+    --purple-light: #EDE7F6;
+    --yellow: #FFD600;
+    --yellow-light: #FFFDE7;
+    --pink: #E91E8C;
+    --pink-light: #FCE4EC;
+    --blue: #1565C0;
+    --blue-light: #E3F2FD;
+    --green: #2E7D32;
+    --green-light: #E8F5E9;
+    --red: #C62828;
+    --red-light: #FFEBEE;
+    --bg: #F0F4FF;
+    --card-radius: 24px;
+    --shadow: 0 4px 20px rgba(0,0,0,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Cairo', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: #1a1a2e;
+    min-height: 100vh;
+    direction: rtl;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #7C4DFF 0%, #00BFA5 50%, #FF6F00 100%);
+    padding: 40px 20px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50px; left: -50px; right: -50px; bottom: -50px;
+    background: radial-gradient(circle at 20% 50%, rgba(255,214,0,0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(233,30,140,0.2) 0%, transparent 40%);
+    animation: pulse 4s ease-in-out infinite alternate;
+  }
+  @keyframes pulse { from { opacity: 0.6; } to { opacity: 1; } }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.25);
+    color: #fff;
+    padding: 8px 24px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+    backdrop-filter: blur(10px);
+  }
+  .hero h1 {
+    color: #fff;
+    font-size: clamp(24px, 5vw, 42px);
+    font-weight: 900;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    line-height: 1.3;
+  }
+  .hero h2 {
+    color: rgba(255,255,255,0.9);
+    font-size: clamp(16px, 3vw, 22px);
+    font-weight: 600;
+    position: relative;
+    z-index: 1;
+    margin-top: 8px;
+  }
+
+  .city-icons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 24px;
+    position: relative;
+    z-index: 1;
+    flex-wrap: wrap;
+  }
+  .city-icon {
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 12px 16px;
+    text-align: center;
+    animation: bounce-icon 2s ease-in-out infinite;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .city-icon:nth-child(2) { animation-delay: 0.3s; }
+  .city-icon:nth-child(3) { animation-delay: 0.6s; }
+  .city-icon:nth-child(4) { animation-delay: 0.9s; }
+  .city-icon span.emoji { font-size: 32px; display: block; }
+  .city-icon p { color: #fff; font-size: 12px; font-weight: 700; margin-top: 4px; }
+  @keyframes bounce-icon {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* NAV TABS */
+  .nav-wrap {
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-tabs {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    flex-shrink: 0;
+    padding: 14px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'Cairo', sans-serif;
+    color: #666;
+    border: none;
+    background: none;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-tab.active {
+    color: var(--purple);
+    border-bottom-color: var(--purple);
+  }
+  .nav-tab:hover { color: var(--purple); }
+
+  /* MAIN CONTENT */
+  .main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 16px 60px;
+  }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* SECTION HEADER */
+  .section-header {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .section-header h2 {
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 900;
+    color: #1a1a2e;
+  }
+  .section-header p {
+    color: #555;
+    font-size: 16px;
+    margin-top: 8px;
+  }
+  .rainbow-line {
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--purple), var(--teal), var(--orange), var(--yellow));
+    width: 80px;
+    margin: 12px auto 0;
+  }
+
+  /* MAGIC CARDS */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+  .magic-card {
+    border-radius: var(--card-radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .magic-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+  }
+  .magic-card:active { transform: scale(0.97); }
+  .magic-card .card-emoji {
+    font-size: 48px;
+    display: block;
+    margin-bottom: 12px;
+  }
+  .magic-card h3 {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .magic-card p {
+    font-size: 14px;
+    line-height: 1.7;
+    font-weight: 500;
+  }
+  .magic-card .scientist-tag {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 4px 14px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .card-teal { background: var(--teal-light); }
+  .card-teal h3 { color: #00695C; }
+  .card-teal p { color: #004D40; }
+  .card-teal .scientist-tag { background: #00BFA5; color: #fff; }
+
+  .card-orange { background: var(--orange-light); }
+  .card-orange h3 { color: #E65100; }
+  .card-orange p { color: #BF360C; }
+  .card-orange .scientist-tag { background: #FF6F00; color: #fff; }
+
+  .card-purple { background: var(--purple-light); }
+  .card-purple h3 { color: #4527A0; }
+  .card-purple p { color: #311B92; }
+  .card-purple .scientist-tag { background: #7C4DFF; color: #fff; }
+
+  .card-pink { background: var(--pink-light); }
+  .card-pink h3 { color: #880E4F; }
+  .card-pink p { color: #6A1B4D; }
+  .card-pink .scientist-tag { background: #E91E8C; color: #fff; }
+
+  .card-blue { background: var(--blue-light); }
+  .card-blue h3 { color: #0D47A1; }
+  .card-blue p { color: #01579B; }
+  .card-blue .scientist-tag { background: #1565C0; color: #fff; }
+
+  .card-green { background: var(--green-light); }
+  .card-green h3 { color: #1B5E20; }
+  .card-green p { color: #2E7D32; }
+  .card-green .scientist-tag { background: #2E7D32; color: #fff; }
+
+  .card-yellow { background: var(--yellow-light); }
+  .card-yellow h3 { color: #F57F17; }
+  .card-yellow p { color: #E65100; }
+  .card-yellow .scientist-tag { background: #FFD600; color: #333; }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-right: 30px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    right: 14px;
+    top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, var(--purple), var(--teal), var(--orange));
+    border-radius: 2px;
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 24px;
+    padding: 20px 24px;
+    border-radius: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    transition: transform 0.2s;
+  }
+  .timeline-item:hover { transform: translateX(-4px); }
+  .timeline-dot {
+    position: absolute;
+    right: -37px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 900;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  .timeline-item h4 { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+  .timeline-item p { font-size: 14px; line-height: 1.6; }
+
+  /* SCIENTIST HIGHLIGHT BOX */
+  .scientist-box {
+    border-radius: 20px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    transition: transform 0.2s;
+  }
+  .scientist-box:hover { transform: translateY(-3px); }
+  .scientist-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .scientist-box .scientist-name {
+    font-size: 18px;
+    font-weight: 900;
+    margin-bottom: 4px;
+  }
+  .scientist-box .scientist-contrib {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ACCORDION */
+  .accordion-item {
+    border-radius: 16px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  }
+  .accordion-header {
+    width: 100%;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: none;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: right;
+    transition: opacity 0.2s;
+  }
+  .accordion-header:hover { opacity: 0.9; }
+  .accordion-arrow {
+    font-size: 20px;
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+  .accordion-item.open .accordion-arrow { transform: rotate(180deg); }
+  .accordion-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    background: rgba(255,255,255,0.7);
+  }
+  .accordion-item.open .accordion-body { max-height: 1000px; }
+  .accordion-body-inner { padding: 16px 20px 20px; font-size: 14px; line-height: 1.8; }
+
+  /* QUIZ SECTION */
+  .quiz-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .quiz-tab-btn {
+    flex: 1;
+    min-width: 120px;
+    padding: 12px 16px;
+    border-radius: 50px;
+    border: 3px solid transparent;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .quiz-tab-btn.active { border-color: currentColor; transform: scale(1.05); }
+
+  .quiz-counter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .quiz-counter span {
+    font-size: 14px;
+    font-weight: 600;
+    color: #666;
+  }
+  .score-badge {
+    background: linear-gradient(135deg, var(--teal), var(--purple));
+    color: #fff;
+    padding: 6px 18px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  /* TF QUESTION */
+  .tf-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .tf-card .q-num {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--purple);
+    margin-bottom: 8px;
+  }
+  .tf-card .q-text {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+  .tf-buttons {
+    display: flex;
+    gap: 12px;
+  }
+  .tf-btn {
+    flex: 1;
+    padding: 12px;
+    border-radius: 50px;
+    border: 3px solid transparent;
+    font-family: 'Cairo', sans-serif;
+    font-size: 24px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 700;
+  }
+  .tf-btn.true-btn { background: var(--green-light); color: var(--green); border-color: var(--green); }
+  .tf-btn.false-btn { background: var(--red-light); color: var(--red); border-color: var(--red); }
+  .tf-btn:hover { transform: scale(1.05); }
+  .tf-btn:active { transform: scale(0.95); }
+  .tf-btn.selected-correct { background: var(--green); color: #fff; }
+  .tf-btn.selected-wrong { background: var(--red); color: #fff; }
+
+  .answer-reveal {
+    margin-top: 12px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    display: none;
+    animation: popIn 0.3s ease;
+  }
+  @keyframes popIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .answer-reveal.show { display: block; }
+  .answer-reveal.correct { background: var(--green-light); color: var(--green); }
+  .answer-reveal.wrong { background: var(--red-light); color: var(--red); }
+
+  /* MCQ */
+  .mcq-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .mcq-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  @media (max-width: 480px) { .mcq-options { grid-template-columns: 1fr; } }
+  .mcq-option {
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 2px solid #e0e0e0;
+    background: #fafafa;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: right;
+  }
+  .mcq-option:hover { border-color: var(--purple); background: var(--purple-light); }
+  .mcq-option:active { transform: scale(0.97); }
+  .mcq-option.correct { background: var(--green); color: #fff; border-color: var(--green); }
+  .mcq-option.wrong { background: var(--red); color: #fff; border-color: var(--red); }
+  .mcq-option.disabled { cursor: not-allowed; opacity: 0.7; }
+
+  /* FLIP CARDS */
+  .flip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .flip-card {
+    height: 260px;
+    perspective: 1000px;
+    cursor: pointer;
+  }
+  .flip-card-inner {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+    position: relative;
+  }
+  .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+  .flip-front, .flip-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 24px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .flip-front {
+    box-shadow: var(--shadow);
+  }
+  .flip-back {
+    transform: rotateY(180deg);
+    box-shadow: var(--shadow);
+  }
+  .flip-front .q-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    opacity: 0.7;
+  }
+  .flip-front h4 { font-size: 16px; font-weight: 700; line-height: 1.5; }
+  .flip-hint {
+    margin-top: 12px;
+    font-size: 12px;
+    opacity: 0.6;
+    font-style: italic;
+  }
+  .flip-back h4 { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+  .flip-back p { font-size: 13px; line-height: 1.7; }
+
+  /* PROGRESS BAR */
+  .progress-wrap {
+    background: #e0e0e0;
+    border-radius: 50px;
+    height: 8px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    border-radius: 50px;
+    background: linear-gradient(90deg, var(--purple), var(--teal));
+    transition: width 0.4s ease;
+  }
+
+  /* RESULT BOX */
+  .result-box {
+    background: linear-gradient(135deg, var(--purple), var(--teal));
+    color: #fff;
+    border-radius: 24px;
+    padding: 32px;
+    text-align: center;
+    margin-top: 24px;
+    display: none;
+  }
+  .result-box.show { display: block; animation: popIn 0.5s ease; }
+  .result-box .result-emoji { font-size: 64px; display: block; margin-bottom: 12px; }
+  .result-box h3 { font-size: 28px; font-weight: 900; margin-bottom: 8px; }
+  .result-box p { font-size: 18px; opacity: 0.9; }
+
+  /* INFO BOXES */
+  .info-box {
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    border-right: 5px solid;
+  }
+  .info-box h4 { font-size: 16px; font-weight: 800; margin-bottom: 8px; }
+  .info-box p, .info-box li { font-size: 14px; line-height: 1.8; }
+  .info-box ul { padding-right: 20px; }
+  .info-teal { background: var(--teal-light); border-color: var(--teal); color: #004D40; }
+  .info-orange { background: var(--orange-light); border-color: var(--orange); color: #BF360C; }
+  .info-purple { background: var(--purple-light); border-color: var(--purple); color: #311B92; }
+  .info-pink { background: var(--pink-light); border-color: var(--pink); color: #880E4F; }
+  .info-blue { background: var(--blue-light); border-color: var(--blue); color: #0D47A1; }
+  .info-green { background: var(--green-light); border-color: var(--green); color: #1B5E20; }
+
+  /* TAGS */
+  .tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 700;
+    margin: 3px;
+  }
+
+  /* RESET BTN */
+  .reset-btn {
+    display: inline-block;
+    padding: 12px 32px;
+    border-radius: 50px;
+    background: linear-gradient(135deg, var(--purple), var(--teal));
+    color: #fff;
+    border: none;
+    font-family: 'Cairo', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 16px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 15px rgba(124,77,255,0.4);
+  }
+  .reset-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(124,77,255,0.5); }
+  .reset-btn:active { transform: scale(0.97); }
+
+  /* CLOUD REVEAL */
+  .cloud-reveal {
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.2s;
+    border: none;
+    margin-top: 8px;
+  }
+  .cloud-reveal:hover { transform: scale(1.05); }
+
+  /* TYPES TABLE */
+  .types-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+    margin-top: 16px;
+  }
+  .types-table th {
+    background: var(--purple);
+    color: #fff;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'Cairo', sans-serif;
+  }
+  .types-table th:first-child { border-radius: 12px 0 0 12px; }
+  .types-table th:last-child { border-radius: 0 12px 12px 0; }
+  .types-table td {
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .types-table tr:nth-child(even) td { background: var(--purple-light); }
+  .types-table tr:nth-child(odd) td { background: #f9f9f9; }
+  .types-table tr td:first-child {
+    font-weight: 800;
+    color: var(--purple);
+    border-radius: 12px 0 0 12px;
+  }
+  .types-table tr td:last-child { border-radius: 0 12px 12px 0; }
+
+  .fun-fact {
+    background: linear-gradient(135deg, #FFD600, #FF6F00);
+    border-radius: 20px;
+    padding: 20px 24px;
+    margin: 20px 0;
+    color: #333;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+  .fun-fact .fact-icon { font-size: 40px; flex-shrink: 0; }
+  .fun-fact .fact-text { font-size: 15px; font-weight: 700; line-height: 1.6; }
+
+  .divider {
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--purple), var(--teal), var(--orange));
+    margin: 32px 0;
+  }
+
+  /* Effects */
+  .bounce-click:active { animation: bigBounce 0.3s ease; }
+  @keyframes bigBounce {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.9); }
+    100% { transform: scale(1); }
+  }
+
+  .hidden { display: none; }
+
+  /* STARS */
+  .stars-reveal-btn {
+    background: linear-gradient(135deg, #FFD600, #FF6F00);
+    color: #333;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 50px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 10px;
+    box-shadow: 0 2px 8px rgba(255,111,0,0.3);
+  }
+  .stars-reveal-btn:hover { transform: scale(1.05); box-shadow: 0 4px 12px rgba(255,111,0,0.4); }
+  .revealed-answer {
+    display: none;
+    margin-top: 12px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.7;
+    font-weight: 600;
+    animation: popIn 0.4s ease;
+  }
+  .revealed-answer.show { display: block; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">📚 علم الاجتماع - التنشئة الاجتماعية</div>
+  <h1>🏠 الأسرة ورعاية الطفل</h1>
+  <h2>الفصل الثاني | رحلة تعليمية تفاعلية شاملة</h2>
+  <div class="city-icons">
+    <div class="city-icon bounce-click" onclick="switchTab('content')">
+      <span class="emoji">🏘️</span><p>الأسرة</p>
+    </div>
+    <div class="city-icon bounce-click" onclick="switchTab('scientists')">
+      <span class="emoji">🔬</span><p>العلماء</p>
+    </div>
+    <div class="city-icon bounce-click" onclick="switchTab('functions')">
+      <span class="emoji">⚙️</span><p>الوظائف</p>
+    </div>
+    <div class="city-icon bounce-click" onclick="switchTab('quiz')">
+      <span class="emoji">🎯</span><p>التحديات</p>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav-wrap">
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="switchTab('content')">🏠 تعريف الأسرة وأنواعها</button>
+    <button class="nav-tab" onclick="switchTab('formation')">💍 تكوين الأسرة</button>
+    <button class="nav-tab" onclick="switchTab('functions')">⚙️ وظائف الأسرة</button>
+    <button class="nav-tab" onclick="switchTab('relations')">🤝 العلاقات الأسرية</button>
+    <button class="nav-tab" onclick="switchTab('mother')">👩 أثر الأم</button>
+    <button class="nav-tab" onclick="switchTab('father')">👨 أثر الأب</button>
+    <button class="nav-tab" onclick="switchTab('scientists')">🔬 العلماء</button>
+    <button class="nav-tab" onclick="switchTab('quiz')">🎯 بنك الأسئلة</button>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- SECTION 1: CONTENT -->
+<div id="section-content" class="section active">
+  <div class="section-header">
+    <h2>🏠 تعريف الأسرة وأنواعها</h2>
+    <p>الأسرة هي نواة المجتمع وأعرق الأنظمة الاجتماعية عبر التاريخ</p>
+    <div class="rainbow-line"></div>
+  </div>
+
+  <div class="fun-fact">
+    <div class="fact-icon">💡</div>
+    <div class="fact-text">الأسرة نظام اجتماعي متعارف عليه منذ أقدم العصور، نشأت كنتيجة طبيعية للعلاقة بين الجنسين، وأصبحت تمثل النظام الاجتماعي الأساسي المؤثر على المحتوى القيمي والثقافي في كل زمان ومكان.</div>
+  </div>
+
+  <div class="cards-grid">
+    <div class="magic-card card-purple bounce-click">
+      <span class="card-emoji">📖</span>
+      <h3>تعريف قاموس علم الاجتماع</h3>
+      <p>الأسرة: جماعة بيولوجية نظامية تتكون من رجل وامرأة يقوم بينهما روابط زواجية مقررة وأبناء. يُطلق على هذا الشكل مصطلح الأسرة النووية أو المباشرة أو الأولية أو المحددة.</p>
+      <span class="scientist-tag">النووية: أكثر انتشاراً</span>
+    </div>
+    <div class="magic-card card-teal bounce-click">
+      <span class="card-emoji">🌐</span>
+      <h3>تعريف معجم العلوم الاجتماعية</h3>
+      <p>الأسرة: الوحدة الاجتماعية الأولى التي تهدف إلى المحافظة على النوع الإنساني وتقوم على المقتضيات التي يرتضيها العمل الجمعي والقواعد التي تقررها المجتمعات. وتُعتبر نواة المجتمع وأساس جميع النظم الاجتماعية.</p>
+    </div>
+    <div class="magic-card card-orange bounce-click">
+      <span class="card-emoji">👨‍👩‍👧‍👦</span>
+      <h3>تعريف عبد الهادي الجوهري</h3>
+      <p>الأسرة: مؤسسة اجتماعية نبعت من ظروف الحياة ضرورة حتمية لبقاء الجنس البشري، تتحقق باجتماع كائنين لا غنى لأحدهما عن الآخر — الرجل والمرأة. والاتحاد الدائم المستقر بينهما هو الأسرة.</p>
+      <span class="scientist-tag">🔬 الجوهري</span>
+    </div>
+    <div class="magic-card card-blue bounce-click">
+      <span class="card-emoji">🇺🇸</span>
+      <h3>التعريف الأمريكي</h3>
+      <p>يذهب المفكرون الأمريكيون إلى إطلاق لفظ "أسرة" على كل وحدة اجتماعية مكونة من شخص واحد أو مجموعة أشخاص تكون لنفسها استقلالاً اقتصادياً منزلياً، أي كل فرد مستقل في معيشة منزلية واحدة هو أسرة.</p>
+    </div>
+    <div class="magic-card card-green bounce-click">
+      <span class="card-emoji">🔄</span>
+      <h3>الأسرة والمجتمع</h3>
+      <p>الأسرة جماعة تؤثر وتتغير من شخصيات أعضائها. فالمجتمع المتقدم أو المتأخر هو انعكاس حقيقي للصورة التي تكون عليها الأسرة ومدى ما تتمتع به من قدرة على تحمل عبء إعداد المواطن الصالح.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section-header">
+    <h2>🌿 أنواع الأسر</h2>
+    <div class="rainbow-line"></div>
+  </div>
+
+  <div class="info-box info-purple">
+    <h4>أولاً: التقسيم حسب عدد الأفراد</h4>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item card-purple">
+      <div class="timeline-dot" style="background: var(--purple);">١</div>
+      <h4 style="color: #4527A0;">الأسرة البسيطة (Simple Family)</h4>
+      <p style="color: #311B92;">تتكون من أب وأم وأبنائها. يتراوح عدد الأبناء من طفلين إلى ثلاثة أطفال. تنتشر بقوة في الدول الصناعية وتتميز بقوة الروابط بين أعضائها.</p>
+    </div>
+    <div class="timeline-item card-teal">
+      <div class="timeline-dot" style="background: var(--teal);">٢أ</div>
+      <h4 style="color: #00695C;">الأسرة الممتدة (Extended Family)</h4>
+      <p style="color: #004D40;">تتكون من الأب والأم والأطفال والأجداد والأعمام والأخوال وغيرهم. تنتشر في المجتمعات الريفية. من مساوئها ضعف سيطرة الآباء على الأبناء لتدخل الأجداد والأعمام في التربية.</p>
+    </div>
+    <div class="timeline-item card-orange">
+      <div class="timeline-dot" style="background: var(--orange);">٢ب</div>
+      <h4 style="color: #E65100;">أسرة الرجل المتزاوج (Poly Gamous Family)</h4>
+      <p style="color: #BF360C;">تعيش زوجات الرجل معاً. تنتشر في المجتمعات الريفية للحاجة إلى الأيدي العاملة وإنجاب الأبناء.</p>
+    </div>
+  </div>
+
+  <div class="info-box info-teal" style="margin-top: 24px;">
+    <h4>ثانياً: التقسيم حسب طبيعة التكوين</h4>
+  </div>
+
+  <div class="cards-grid">
+    <div class="magic-card card-blue bounce-click">
+      <span class="card-emoji">💒</span>
+      <h3>الأسرة الطبيعية</h3>
+      <p>تتكون من خلال روابط الزواج وإنجاب الأطفال. هي الأسرة البسيطة المركبة.</p>
+    </div>
+    <div class="magic-card card-pink bounce-click">
+      <span class="card-emoji">🏠</span>
+      <h3>الأسرة البديلة</h3>
+      <p>تشمل ملاجئ الأيتام وقرى الأطفال SOS ودور رعاية الأحداث ومراكز التربية التي تخصصها الدولة للأطفال الذين يُبعدون عن أسرهم الأصلية. تتميز بضعف الروابط بين أفرادها.</p>
+      <span class="scientist-tag">SOS Villages</span>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 2: FORMATION -->
+<div id="section-formation" class="section">
+  <div class="section-header">
+    <h2>💍 تكوين الأسرة وأنظمة الزواج</h2>
+    <p>الزواج عقد بين جماعة قرابية معينة وجماعات قرابية أخرى</p>
+    <div class="rainbow-line"></div>
+  </div>
+
+  <div class="fun-fact">
+    <div class="fact-icon">💡</div>
+    <div class="fact-text">تختلف أنظمة الزواج باختلاف المجتمعات والعصور، ولكل نظام خصائصه وتأثيراته على بنية الأسرة والطفل.</div>
+  </div>
+
+  <div class="cards-grid">
+    <div class="magic-card card-teal bounce-click">
+      <span class="card-emoji">👫</span>
+      <h3>نظام الزواج الواحدي (Monogamy)</h3>
+      <p>اقتران رجل واحد وامرأة واحدة في وقت واحد. أوسع انتشاراً في المجتمعات الإنسانية. يتميز بالاهتمام الشديد بالأطفال وقوة العلاقة بين الزوجين.</p>
+    </div>
+    <div class="magic-card card-orange bounce-click">
+      <span class="card-emoji">👨‍👩‍👩‍👧</span>
+      <h3>تعدد الزوجات (Polygamy)</h3>
+      <p>زواج الرجل بأكثر من امرأة في وقت واحد. الإسلام يبيحه لكنه نادر الانتشار بين المسلمين إلا في نطاق ضيق. مما لا شك فيه أن التعدد يسبب الغيرة ويجعل الأسرة مفككة والأعباء الاقتصادية كبيرة.</p>
+      <span class="scientist-tag">له مبررات اجتماعية</span>
+    </div>
+    <div class="magic-card card-purple bounce-click">
+      <span class="card-emoji">👩‍❤️‍👨</span>
+      <h3>تعدد الأزواج (Polyandry)</h3>
+      <p>نادر الوجود لقلة الإناث عند عدد الذكور. يُطبق في قبيلة "التورا" بأقصى جنوب الهند وقبيلة "مركزيان" في بوليفيا، حيث يتزوج الأخوة من زوجة واحدة. الطفل ينسب للأخ الأكبر.</p>
+      <span class="scientist-tag">نادر جداً</span>
+    </div>
+  </div>
+
+  <div class="info-box info-orange" style="margin-top: 20px;">
+    <h4>🚫 المحارم الزوجية</h4>
+    <p>نظام المحارم: يحرم الزواج من أشخاص أو فئات معينة بسبب علاقات قرابة. أضيق نطاق للمحارم هو منع الزواج بين الشخص وأصوله وفروعه وأخواته. يختلف هذا النطاق بحسب المجتمعات. في المجتمعات البدائية يتسع ليشمل جميع أقارب العشيرة أو القبيلة.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section-header">
+    <h2>💌 طرق اختيار شريك الحياة</h2>
+    <div class="rainbow-line"></div>
+  </div>
+
+  <div class="accordion-item">
+    <button class="accordion-header" style="background: var(--purple-light); color: #4527A0;" onclick="toggleAccordion(this)">
+      <span>١ - قيام الوالدين أو أحداهما بهذه المهمة</span>
+      <span class="accordion-arrow">▼</span>
+    </button>
+    <div class="accordion-body">
+      <div class="accordion-body-inner">
+        يشترك الأقارب (الأعمال، الأخوال، الجد، الخالات) في اختيار شريك حياة الشاب. ينتشر في معظم البيئات الريفية.
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <button class="accordion-header" style="background: var(--teal-light); color: #00695C;" onclick="toggleAccordion(this)">
+      <span>٢ - علاقة قرابية محدودة</span>
+      <span class="accordion-arrow">▼</span>
+    </button>
+    <div class="accordion-body">
+      <div class="accordion-body-inner">
+        في كثير من المجتمعات البدائية التي تطبق نظام السكني مع الخال: يحتم المجتمع على الفتى أن يتزوج من بنت خاله، وأنه مفروض عليه العيش في مسكن خاله بعد الزواج. وفي مجتمعات عربية أخرى يتحتم على الفرد أن يتزوج من بنت عمه.
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <button class="accordion-header" style="background: var(--orange-light); color: #E65100;" onclick="toggleAccordion(this)">
+      <span>٣ - الخاطبة أو الخاطب</span>
+      <span class="accordion-arrow">▼</span>
+    </button>
+    <div class="accordion-body">
+      <div class="accordion-body-inner">
+        ينتشر في بعض المجتمعات البدائية وكثير من المجتمعات النامية خاصة في الريف. يقوم على أن امرأة تتصل بعدد كبير من العائلات لتعريف الفتى الذي يريد الزواج بعدد من الفتيات للاختيار. غالباً ما يكون هذا الرجل كاهن القبيلة أو زعيمها.
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <button class="accordion-header" style="background: var(--blue-light); color: #0D47A1;" onclick="toggleAccordion(this)">
+      <span>٤ - الشخص راغب الزواج</span>
+      <span class="accordion-arrow">▼</span>
+    </button>
+    <div class="accordion-body">
+      <div class="accordion-body-inner">
+        في كثير من المجتمعات البدائية وفي كل المجتمعات المتقدمة يقوم الشخص الراغب بالزواج باختيار شريكه بنفسه. في المجتمعات البدائية يذهب أهل الفتى لأهل فتاة معينة. أما في المجتمعات المتقدمة، يتقدم الشاب للفتاة ذاتها وتقوم هي بإبلاغ أهلها.
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <button class="accordion-header" style="background: var(--pink-light); color: #880E4F;" onclick="toggleAccordion(this)">
+      <span>٥ - طريقة خطف العروس</span>
+      <span class="accordion-arrow">▼</span>
+    </button>
+    <div class="accordion-body">
+      <div class="accordion-body-inner">
+        اعتبر العلماء الاجتماعيون هذه الطريقة منتشرة بين المجتمعات البدائية وأنها الصورة الأولى للزواج التي تطورت منها الطرق الأخرى. ترجع إلى الاعتقاد السابق بكثرة انتشار مظاهر العنف في طقوس الزواج عند الكثير من المجتمعات البدائية.
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <button class="accordion-header" style="background: var(--green-light); color: #1B5E20;" onclick="toggleAccordion(this)">
+      <span>٦ - طريقة الميراث (Levireate Marriage)</span>
+      <span class="accordion-arrow">▼</span>
+    </button>
+    <div class="accordion-body">
+      <div class="accordion-body-inner">
+        في بعض المجتمعات يرث الرجل زوجة أخيه إذا مات ذلك الأخ. يُعرف بالزواج العزائي (Levireate Marriage). قد يتم ذلك في مجتمعات أخرى باختيار وإرادة الرجل الذي توفى شقيقه كنوع من التكامل الاجتماعي بين الأخوة.
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <button class="accordion-header" style="background: var(--yellow-light); color: #E65100;" onclick="toggleAccordion(this)">
+      <span>٧ - طريقة التبني</span>
+      <span class="accordion-arrow">▼</span>
+    </button>
+    <div class="accordion-body">
+      <div class="accordion-body-inner">
+        تطبق قليل من المجتمعات البدائية هذه الطريقة وتتمثل في أن العائلات التي لم ترزق بذكر تتبنى صبياً على أن يتزوج من إحدى بناتها عندما يكبر. ويطبق هذا النظام في بعض المجتمعات في إندونيسيا واليابان.
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <button class="accordion-header" style="background: var(--purple-light); color: #4527A0;" onclick="toggleAccordion(this)">
+      <span>٨ - طريقة الهرب</span>
+      <span class="accordion-arrow">▼</span>
+    </button>
+    <div class="accordion-body">
+      <div class="accordion-body-inner">
+        يحدث حين لا يقبل أحد الأفراد القيود التي يضعها المجتمع للحصول على زوجته، فيهرب مع الفتاة التي يحبها إلى مكان آخر حيث يمكن له أن يتزوجها دون التقيد بالتقاليد والعادات. وعند قبيلة "شيبين" من الهنود الحمر لا ترتب على عملية الهرب أية عقوبات إذا كانت الفتاة غير مرتبطة بخطوبة، ولكن إذا كانت الفتاة مخطوبة لرجل آخر فإنها تجلب العار على أسرتها.
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section-header">
+    <h2>💰 المهر: صورته ووظائفه</h2>
+    <div class="rainbow-line"></div>
+  </div>
+
+  <div class="cards-grid">
+    <div class="magic-card card-yellow bounce-click">
+      <span class="card-emoji">🎁</span>
+      <h3>ما هو المهر؟</h3>
+      <p>المهر هو العنصر الجوهري للتمييز بين الزواج الشرعي وغير الشرعي. في المجتمعات التقليدية لا يتم الزواج فجأة بل يستغرق اتمامه فترة طويلة من الزمن يتبادل فيها الطرفان الهدايا. هذه الهدايا هي أقرب شيء في طبيعتها إلى الهدايا الملزمة.</p>
+    </div>
+    <div class="magic-card card-teal bounce-click">
+      <span class="card-emoji">🐄</span>
+      <h3>المهر في أفريقيا</h3>
+      <p>في معظم قبائل الصحراء الجنوبية (منطقة "مركب الماشية") يكون المهر عبارة عن الماشية لأهميتها الاجتماعية الكبيرة. هذه الماشية يمتلكها الناس ليس لأهميتها الاقتصادية وإنما لبعض المناسبات أو لدفع المهر أو لدفع دين.</p>
+    </div>
+  </div>
+
+  <div class="info-box info-purple">
+    <h4>وظائف المهر الثلاث الأساسية:</h4>
+    <ul>
+      <li><strong>أولاً:</strong> أياً كان مقدار المهر ونوعه يُعتبر في المجتمعات البدائية الوسيلة الموضوعية الوحيدة لقيام علاقة زوجية شرعية يعترف بها المجتمع. كما أنه يعطي الأولاد مركزهم الاجتماعي نتيجة لتلك الرابطة الشرعية.</li>
+      <li><strong>ثانياً:</strong> المهر نوع من التعويض الذي يقدم لعائلة الزوجة من تنازلها لعائلة الزوج عن حقوقهم على ابنتهم.</li>
+      <li><strong>ثالثاً:</strong> المهر الواحد يدفع لإتمام زيجة واحدة ثم ينتقل من عائلة لأخرى ومن عشيرة لأخرى لإتمام زيجات أخرى عديدة، فيربط عدداً كبيراً من العائلات وما يتبع المصاهرة من حقوق وواجبات.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- SECTION 3: FUNCTIONS -->
+<div id="section-functions" class="section">
+  <div class="section-header">
+    <h2>⚙️ وظائف الأسرة</h2>
+    <p>ما تؤديه الأسرة للفرد والمجتمع عبر التاريخ</p>
+    <div class="rainbow-line"></div>
+  </div>
+
+  <div class="fun-fact">
+    <div class="fact-icon">🎭</div>
+    <div class="fact-text">يرى "وليم أ. جيبرن" أن مأساة الأسرة الحديثة تكمن في فقدانها لأغلب الوظائف التي كانت تقوم بها!</div>
+  </div>
+
+  <div class="cards-grid">
+    <div class="magic-card card-teal bounce-click">
+      <span class="card-emoji">🧬</span>
+      <h3>الوظيفة البيولوجية (Biological Function)</h3>
+      <p>هي عبارة عن الإنجاب والتناسل وحفظ النوع من الانقراض. تُعدّ أهم وظائف الأسرة. النسبة العالية فالمواليد يولدون داخل الأسرة ولا تزيد نسبة المواليد خارج الأسرة عن 6% في المجتمعات الغربية في المتوسط.</p>
+    </div>
+    <div class="magic-card card-orange bounce-click">
+      <span class="card-emoji">💰</span>
+      <h3>الوظيفة الاقتصادية (Economic Function)</h3>
+      <p>كانت الأسرة في الماضي وحدة اقتصادية مكتفية ذاتياً. تحولت من وظيفة إنتاج إلى وظيفة استهلاك. يجب على رب الأسرة توفير الدخل، وعلى الأم أن تعمل أي عمل منتج — داخل المنزل أو خارجه — دون أن يتعارض مع وظيفتها الأساسية.</p>
+    </div>
+    <div class="magic-card card-purple bounce-click">
+      <span class="card-emoji">🧠</span>
+      <h3>الوظيفة النفسية (Psychological Function)</h3>
+      <p>الأطفال يتأثرون بالجو النفسي السائد في الأسرة. يكتسبون اتجاهاتهم النفسية بتقليد الآباء والأهل بتكرار الخبرات العائلية الأولى وتعميمها. الشخصية السوية تنشأ في جو تشبع فيه الثقة والوفاء والحب والتألف. الأسرة المضطربة خصب للانحرافات السلوكية.</p>
+    </div>
+    <div class="magic-card card-blue bounce-click">
+      <span class="card-emoji">🌍</span>
+      <h3>الوظيفة الاجتماعية (Social Function)</h3>
+      <p>الأسرة كانت ولا تزال أقوى سلاح يستخدمه المجتمع في عملية التنشئة الاجتماعية ونقل التراث الاجتماعي من جيل إلى جيل. الدراسات أثبتت أن تنشئة الأسرة لأبنائها لها تأثيرها العميق والخطير الذي يتضاءل دونه أثر أي منظمة اجتماعية أخرى.</p>
+    </div>
+    <div class="magic-card card-green bounce-click">
+      <span class="card-emoji">🎓</span>
+      <h3>الوظيفة التعليمية</h3>
+      <p>كانت الأسرة تقوم بتعليم أفرادها — لا يعني ذلك تعليم القراءة والكتابة فقط — وإنما الحرفة أو الصنعة أو الزراعة والتربية البدنية والشئون المنزلية. أصبحت وظيفة التعليم الآن وظيفة الدولة وجعلتها إجبارية للجميع.</p>
+    </div>
+    <div class="magic-card card-pink bounce-click">
+      <span class="card-emoji">🛡️</span>
+      <h3>الوظيفة الحمائية</h3>
+      <p>الأسرة كانت مسئولة عن حماية أعضائها. الأب لا يمنح أسرته الحماية الجسمانية فقط بل يمنحهم أيضاً الحماية الاقتصادية والنفسية. كذلك يفعل الأبناء لآبائهم عندما يتقدم بهم السن.</p>
+    </div>
+    <div class="magic-card card-teal bounce-click">
+      <span class="card-emoji">🕌</span>
+      <h3>الوظيفة الدينية</h3>
+      <p>مثلاً فهي تمثل في غرس القيم والممارسات الدينية المختلفة. تنشئة الأبناء على القيم الإيمانية والأخلاقية التي تُحدد سلوكهم في الحياة.</p>
+    </div>
+    <div class="magic-card card-yellow bounce-click">
+      <span class="card-emoji">🎪</span>
+      <h3>الوظيفة الترفيهية</h3>
+      <p>الأسرة كانت المسئول الأول عن ترفيه أعضائها من خلال الزيارات والألعاب فيما بينهم. أما الوظيفة التي تحتكرها الأسرة دون أي مؤسسة أخرى فهي "وظيفة الإنجاب".</p>
+    </div>
+    <div class="magic-card card-orange bounce-click">
+      <span class="card-emoji">🏅</span>
+      <h3>وظيفة منح المكانة</h3>
+      <p>كل أعضاء الأسرة يستمدون مكانتهم الاجتماعية من مكانة أسرهم في الوقت الذي كان اسم الأسرة يحظى بأهمية وقيمة كبرى. فالمجتمع ينهض بقدر ما تزدهر فيه الأسرة وتستقر.</p>
+    </div>
+  </div>
+
+  <div class="fun-fact">
+    <div class="fact-icon">🏆</div>
+    <div class="fact-text">توصل "روبيرت ماكيفر" إلى نتيجة هامة: إذا فقدت الأسرة وظيفتها واحدة بعد الأخرى، فقد أصبحت رابطة أولية بين الزوج والزوجة تذكيها عاطفة بسيطة خالصة تبدأ في حب الوالدين والأطفال، ولا يمكن أن تجد تلك العواطف تعبيراً حراً إلى عنها إلا في ظل هذه الأسرة الموحدة.</div>
+  </div>
+</div>
+
+<!-- SECTION 4: RELATIONS -->
+<div id="section-relations" class="section">
+  <div class="section-header">
+    <h2>🤝 العلاقات الأسرية وتأثيرها على شخصية الطفل</h2>
+    <p>الأسرة مرآة تنعكس عليها الثقافة وتنبع منها الشخصية</p>
+    <div class="rainbow-line"></div>
+  </div>
+
+  <div class="fun-fact">
+    <div class="fact-icon">🪞</div>
+    <div class="fact-text">الأسرة هي مرأة أو ممثلة للثقافة التي تنعكس عليها. منها يتعلم الطفل فكرة الصواب والخطأ والأساليب السلوكية التي يتخذها كأسلوب في سلوكه.</div>
+  </div>
+
+  <div class="info-box info-purple">
+    <h4>أنواع العلاقات داخل الأسرة المؤثرة على الطفل:</h4>
+    <ul>
+      <li>العلاقة بين الوالدين</li>
+      <li>العلاقة بين الوالدين والطفل</li>
+    </ul>
+  </div>
+
+  <div class="section-header" style="margin-top: 32px;">
+    <h2>أولاً: العلاقة بين الوالدين</h2>
+    <div class="rainbow-line"></div>
+  </div>
+
+  <div class="cards-grid">
+    <div class="magic-card card-teal bounce-click">
+      <span class="card-emoji">💑</span>
+      <h3>تماسك الزوجية وأثره</h3>
+      <p>نوع الزواج وسعادة الأسرة يتوقف إلى حد كبير على مدى إشباع الحاجات الشخصية لكل من الزوجين. كلما كانت العلاقة بين الوالدين منسجمة أدى ذلك إلى جو يساعد الطفل على نمو شخصية متكاملة ومتزنة.</p>
+    </div>
+    <div class="magic-card card-orange bounce-click">
+      <span class="card-emoji">⚡</span>
+      <h3>الخلافات وأثرها على الطفل</h3>
+      <p>الخلافات والمشاحنات بين الزوجين تُعتبر من العوامل المؤثرة على نمو الطفل نمواً غير سليم. الجو الأسري المضطرب مرتع خصب للانحرافات السلوكية والاضطرابات النفسية. الطفل يحاول يبعد نفسه جسمانياً عن خلافاتهما.</p>
+      <span class="scientist-tag">تأثير هائن ومنر</span>
+    </div>
+  </div>
+
+  <div class="info-box info-teal">
+    <h4>الحاجات النفسية للزوجين (ليفين ومنر):</h4>
+    <ul>
+      <li><strong>النمط الأول:</strong> الحاجة إلى الحب والإعجاب والحماية</li>
+      <li><strong>النمط الثاني:</strong> الحاجة إلى الاستقلال والمركز وإشباع الذات</li>
+    </ul>
+    <p style="margin-top: 8px;">قد يكون هناك تعارض بين هذين النمطين إلا أنه يحدث أن يصل الزوجين إلى موائمة بينهم — فكلما كانت العلاقة منسجمة نمى الطفل إلى شخصية متكاملة.</p>
+  </div>
+
+  <div class="section-header" style="margin-top: 32px;">
+    <h2>ثانياً: العلاقة بين الوالدين والطفل</h2>
+    <div class="rainbow-line"></div>
+  </div>
+
+  <div class="cards-grid">
+    <div class="magic-card card-purple bounce-click">
+      <span class="card-emoji">🚫</span>
+      <h3>أسلوب الرفض</h3>
+      <p>يؤدي إلى: عدم الشعور بالأمن والشعور بالوحدة، محاولة جذب انتباه الآخرين السلبية، الشعور العدائي، وعدم القدرة على تبادل العواطف.</p>
+      <span class="scientist-tag">سلبي</span>
+    </div>
+    <div class="magic-card card-orange bounce-click">
+      <span class="card-emoji">🛡️</span>
+      <h3>أسلوب الحماية الزائدة (التدليل)</h3>
+      <p>يؤدي إلى: الأنانية، عدم القدرة على تحمل الإحباط، رفض السلطة، عدم الشعور بالمسئولية، والإفراط في الحاجة إلى انتباه الآخرين.</p>
+      <span class="scientist-tag">سلبي</span>
+    </div>
+    <div class="magic-card card-red bounce-click" style="background: var(--red-light);">
+      <span class="card-emoji">👑</span>
+      <h3>أسلوب الحماية الزائدة (التسلط)</h3>
+      <p>يؤدي إلى: الاستسلام، عدم الشعور بالكفاءة، نقص في المبادأة، والميل إلى الاعتماد الكلي السلبي على الآخرين.</p>
+      <span class="scientist-tag" style="background: var(--red); color: #fff;">سلبي جداً</span>
+    </div>
+    <div class="magic-card card-pink bounce-click">
+      <span class="card-emoji">⚖️</span>
+      <h3>المغالاة في المستويات الخلقية المطلوبة</h3>
+      <p>يؤدي إلى: الجمود وأنواع قاسية من الصراع النفسي، الإحساس بالآثم، اتهام الذات، وامتهان الذات.</p>
+    </div>
+    <div class="magic-card card-blue bounce-click">
+      <span class="card-emoji">🔒</span>
+      <h3>فرض النظم الجامدة</h3>
+      <p>يؤدي إلى اتهام الذات مع المغالاة في الحاجة إلى تقبل الآخرين السلوك العدواني السلبي.</p>
+    </div>
+    <div class="magic-card card-green bounce-click">
+      <span class="card-emoji">🔀</span>
+      <h3>التضارب في النظم المتبعة</h3>
+      <p>عدم تماسك قيم الطفل أو تضاريسها نحو عدم الثبات والتردد في اتخاذ القرارات في المواقف المختلفة.</p>
+    </div>
+    <div class="magic-card card-yellow bounce-click">
+      <span class="card-emoji">💔</span>
+      <h3>الطلاق</h3>
+      <p>يؤدي إلى عدم الشعور بالأمن والعزلة وعدم وجود من يمثل الطفل بهم وأساليبهم السلوكية.</p>
+    </div>
+    <div class="magic-card card-teal bounce-click">
+      <span class="card-emoji">😰</span>
+      <h3>الوالدان العصبيان</h3>
+      <p>يؤدي إلى ميل الطفل إلى الخوف وعدم الشعور بالأمن واستخدام الحيل العصابية التي يستخدمها الوالدان.</p>
+    </div>
+    <div class="magic-card card-purple bounce-click">
+      <span class="card-emoji">🌟</span>
+      <h3>المثالية وارتفاع مستوى الطموح</h3>
+      <p>يؤدي إلى الإحباط والشعور بالإثم وامتهان الذات نتيجة من فشل الطفل لما نتوقعه، واتجاه كل من الوالدين تجاه الطفل.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 5: MOTHER -->
+<div id="section-mother" class="section">
+  <div class="section-header">
+    <h2>👩 أثر علاقة الأم بالطفل</h2>
+    <p>الأم: المعرفي أول فرصة للوجود البشري</p>
+    <div class="rainbow-line"></div>
+  </div>
+
+  <div class="fun-fact">
+    <div class="fact-icon">💝</div>
+    <div class="fact-text">الطفل منذ الولادة يعيش في إطار اجتماعي، فالتفاعل الاجتماعي على درجة بالغة من الأهمية للطفل، فهو ضرورة بيولوجية تحتملها متطلبات النمو الجسدي والتطور العقلي. الأم توفر للطفل أول فرصة للتعرض للوجود البشري.</div>
+  </div>
+
+  <div class="cards-grid">
+    <div class="magic-card card-blue bounce-click">
+      <span class="card-emoji">🔗</span>
+      <h3>الأمومة والاستقلال الذاتي</h3>
+      <p>إن مهمة الأسرة هي أن تحمل الطفل شيئاً فشيئاً إلى الاستقلال، وتهدف إلى تشجيع الاستقلالية عنده بما يتناسب والمراحل المختلفة من مراحل النمو حتى يتمكن من الاعتماد على النفس. نزعة الأم إلى التملك لا تسهل تطور قدرة الطفل على الاعتماد على نفسه.</p>
+    </div>
+    <div class="magic-card card-orange bounce-click">
+      <span class="card-emoji">⚠️</span>
+      <h3>الآثار السلبية للحماية البالغة</h3>
+      <p>الأمومة القوية والإفراط في احتضان الطفل وحمايته ظاهرة واسعة الانتشار في المجتمعات العربية خاصة إذا كان الطفل ذكراً. فمحاصرة الطفل داخل دائرة محبة الأم المطلقة لا يسهل انطلاقته لإقامة علاقاته الحميمة الأخرى ويعرقل تحقيق الذات وتنمية الاستقلالية والثقة بالنفس.</p>
+    </div>
+    <div class="magic-card card-purple bounce-click">
+      <span class="card-emoji">😨</span>
+      <h3>الأمومة وتطور الخوف عند الطفل</h3>
+      <p>يستجيب للخوف الناشئ الطفل غالباً في عائلة مستقرة بالحزن والقلق عند انفصاله عن الأم. بينما يستجيب له بالغضب والهياج الطفل الذي يكبر في وسط عائلي مضطرب. يرى الباحثون أن مظاهر الخوف المفرط (Phobia) التي تعاني منها الطفل تكون نتيجة لاضطراب التعلق بينه وبين الأم.</p>
+    </div>
+    <div class="magic-card card-teal bounce-click">
+      <span class="card-emoji">💪</span>
+      <h3>الأمومة وسلوك الاستبداد والقسوة</h3>
+      <p>كانت الفرضية السائدة أن قسوة الأم نحو الطفل هي الولادة المعقدة التي تستدعي فصل الأم عن الطفل. إلا أن الأبحاث الحديثة لم تؤكد هذه الفرضية، فالانفصال في الأيام الأولى ليست علاقة سببية مبسطة.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section-header">
+    <h2>🔄 التأثير المتبادل بين الطفل والأم</h2>
+    <div class="rainbow-line"></div>
+  </div>
+
+  <div class="info-box info-teal">
+    <h4>أ - تأثير الطفل على الأم:</h4>
+    <p>يؤثر الطفل على والديه من أجل أن يحافظ على بقائه. عندما ينظر الطفل إلى والديه ويبتسم لهما فإن ذلك يجعل الوالدين يشعران بأن الوليد عضو في الجماعة البشرية ويشارك في التفاعل الاجتماعي بشكل فعالة. كما أن مظهر الطفولة يثير في الكبار دافع الحماية والرعاية والوالدية. بكاؤه واضطرابه يثيران انتباه الأبوين بشكل واضح فيقوم الأبوان بمحاولة إسكات هذا البكاء. ابتسامة الطفل وما يصدر عنه من حركات وأصوات محببة لها تأثيرها على الوالدين فهي تجعل الطفل أكثر قبولاً عندهما.</p>
+  </div>
+
+  <div class="info-box info-orange">
+    <h4>ب - تأثير الأم على الطفل:</h4>
+    <p>يحتاج الطفل في هذه المرحلة إلى دفء العاطفة والثبات في المعاملة، كما يحتاج إلى إثارة النشاط الجسمي والحركي والمعرفي. فإذا استطاعت الأم أن تتعرف على حاجاته وأن تستجيب لها بالشكل الصحيح وفي الوقت المناسب فإنه يتكون بينهما علاقة إيجابية وبينه وبين المحيطين به علاقة قوامها الثقة والحب والمرح والشعور بالأمن.</p>
+    <p style="margin-top: 8px;">أما إذا لم تستطع الأم تكوين هذه العلاقة فإنه ينتج عنها علاقات نفور وسلبية لدى الطفل ويفقده الثقة بمن حوله.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section-header">
+    <h2>⚠️ المشكلات التي تواجه الأمومة</h2>
+    <div class="rainbow-line"></div>
+  </div>
+
+  <div class="cards-grid">
+    <div class="magic-card card-red bounce-click" style="background: var(--red-light);">
+      <span class="card-emoji">💼</span>
+      <h3>المرأة العاملة</h3>
+      <p>ترتب على حصول المرأة من التعليم أن تبحث عن عمل. المرأة العاملة: التي تقوم بالعمل خارج البيت نظير أجر. تمزق المرأة العاملة بين أعمال متنوعة مما يجعلها فريسة صراع تلك الأدوار، وعليها أن تعمل بكل طاقاتها للقيام بدورها، وعمل المرأة لم يعفها من مسئولية الأسرة.</p>
+    </div>
+    <div class="magic-card card-orange bounce-click">
+      <span class="card-emoji">🏠</span>
+      <h3>مشكلات السكن</h3>
+      <p>مشكلة سوء الأحوال السكنية وأثره في تربية الأطفال حيث يعيش أغلب الأسر من ذوي الدخل المتوسط في مساكن ضيقة مزدحمة تفتقر إلى المرافق الصحية، مما يجعل الأطفال يعيشون في حجرة واحدة مع أسرتهم.</p>
+    </div>
+    <div class="magic-card card-purple bounce-click">
+      <span class="card-emoji">🍽️</span>
+      <h3>الفقر وسوء التغذية</h3>
+      <p>إن حاجة الطفل إلى العناية الفردية هامة وضرورية في مرحلة الطفولة المبكرة. إن الأمومة في الرضاعة تسبب الاضطراب في حالة تعجلت الفطام، كذلك فإن حاجة الطفل لا تقف عند إشباع الحاجات البيولوجية فقط وإنما يستمد ذاته بعلاقته الوطيدة بأمه مصدر الحنان والعطف والمعرفة والاجتماع الإنساني.</p>
+    </div>
+    <div class="magic-card card-teal bounce-click">
+      <span class="card-emoji">📚</span>
+      <h3>جهل الأمهات والآباء</h3>
+      <p>جهل الأمهات والآباء بمطالب النمو وحاجات الطفولة وسوء استخدام الأساليب الصحية في تربية الأطفال مما يؤثر على الناحية الصحية والنفسية. عدم ملائمة البيت لمتطلبات الطفولة وحسن رعايتها حيث أُعدت البيوت لراحة الكبار وأهمل تهيئة البيئة الملائمة لتربية الطفل داخل المنزل.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 6: FATHER -->
+<div id="section-father" class="section">
+  <div class="section-header">
+    <h2>👨 أثر علاقة الأب بالطفل</h2>
+    <p>الأب: الدور المكمل للأمومة والمعلم الأول للحياة</p>
+    <div class="rainbow-line"></div>
+  </div>
+
+  <div class="fun-fact">
+    <div class="fact-icon">👔</div>
+    <div class="fact-text">من الدراسات التي اهتمت بعلاقة الأب بالأبناء دراسة "أوني ويكان" التي عالجت مواقف متفرقة نمت منها تلك العلاقة من عدة جوانب ومنها ممارسة السلطة حيث رأت أن الأب أكثر سيطرة على الأطفال من الأم حيث يتحكم في سلوكياتهم في كثير.</div>
+  </div>
+
+  <div class="cards-grid">
+    <div class="magic-card card-blue bounce-click">
+      <span class="card-emoji">⏰</span>
+      <h3>قلة وقت الأب مع أبنائه</h3>
+      <p>من خلال إحدى الدراسات فإن علاقة الآباء بالأبناء من الجنسين لا يتعدى دقائق أو ساعات من اليوم. فالآباء الريفيون يستيقظون في ساعات مبكرة ويخرجون لكسب الرزق ويستمر رؤيتهم لأبنائهم الأطفال لدقائق يخرجون بعدها للعمل. وبعد العودة من العمل قد يكون الطفل ذهب إلى فراشه للنوم.</p>
+    </div>
+    <div class="magic-card card-teal bounce-click">
+      <span class="card-emoji">🎓</span>
+      <h3>الأب ومهنته</h3>
+      <p>كثيراً ما يحرص بعض الآباء الحرفيين والعمال غير المهرة على تعليم أبنائهم تلك المهن. الآباء من موظفي الحكومة حريصون غالباً على تعليم أبنائهم ذكوراً وإناثاً. الجدير بالذكر أن الآباء من الحرفيين والعمال غير المهرة حرض بعض الآباء في تلك المهن في تعليم أبنائهم.</p>
+    </div>
+    <div class="magic-card card-orange bounce-click">
+      <span class="card-emoji">💔</span>
+      <h3>آثار الحرمان من الوالدين</h3>
+      <p>إن الأطفال المحرومين من الأم والأب يحتاجون إلى حب حقيقي. هذا الطفل يظل في حاجة إلى حنان أسرة طبيعية ويعاني من الحرمان والبحث المستمر عن الحب. الحرمان من الوالدين له آثاره السيئة على النمو الجسمي والعقلي والإنفعالي والاجتماعي التي تتمثل في درجات ضعيفة في اختبارات الذكاء وتحصيل دراسي متدني.</p>
+    </div>
+  </div>
+
+  <div class="info-box info-blue">
+    <h4>آثار حرمان الأطفال من الرعاية الوالدية:</h4>
+    <ul>
+      <li>درجات ضعيفة في اختبارات الذكاء وتحصيل دراسي متدني</li>
+      <li>عدم القدرة على علاقات مؤثرة مع آخرين</li>
+      <li>اضطرابات سلوكية في شكل قلق ومخاوف</li>
+      <li>أنهم أكثر اعتماداً على الآخرين في سلوكهم</li>
+      <li>أنماط سلوك غير ناضج وعدم الاكتراث بالناس</li>
+      <li>هم أقل توافقاً على المستويين الشخصي والاجتماعي بالمقارنة بقرنائهم ذوي الأسر الطبيعية</li>
+      <li>كثير من الأحداث الجانحين يرجع في أساسه إلى العلاقات المضطربة التي تكونت بسبب الحرمان من الرعاية الوالدية</li>
+    </ul>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section-header">
+    <h2>🏛️ نظام الرعاية البديلة في مصر</h2>
+    <div class="rainbow-line"></div>
+  </div>
+
+  <div class="fun-fact">
+    <div class="fact-icon">🏡</div>
+    <div class="fact-text">أقامت الدولة ما يسمى بـ "مشروع رعاية الأطفال في أسر مضيفة في مصر" — وزارة الشئون الاجتماعية تهتم برعاية الطفولة خاصة في سن ما قبل المدرسة وتجعل رعايتهم وتهيئة المناخ المناسب لتنشئتهم في مقدمة أهدافها.</div>
+  </div>
+
+  <div class="info-box info-green">
+    <h4>أهداف مشروع الأسر المضيفة:</h4>
+    <ul>
+      <li>رعاية الأطفال في سن ما قبل المدرسة وبخاصة أطفال السيدات العاملات خلال فترة إنشغال الأمهات في العمل</li>
+      <li>توفير فرص جديدة لرعاية الأطفال في سن ما قبل المدرسة وممن لم تستوعبهم دور الحضانة</li>
+      <li>زيادة دخل الأسر المضيفة</li>
+      <li>الطهي وإدارة المنزل بمهارة وكذلك من المعارف لرعاية المرضى</li>
+    </ul>
+  </div>
+
+  <div class="info-box info-orange">
+    <h4>شروط الأسر المضيفة:</h4>
+    <ul>
+      <li>الرغبة والاستعداد لدى ربة الأسرة في القيام بهذه المهمة</li>
+      <li>ملائمة المسكن لاستضافة الطفل</li>
+      <li>التأكد من حسن السلوك الخلقي والنفسي لأفراد الأسرة المضيفة</li>
+      <li>ألا يزيد عدد أفراد الأسرة المضيفة في سن ما قبل المدرسة عن ثلاثة أطفال بالإضافة إلى الطفل المستضاف</li>
+      <li>سلامة أطفال الأسرة المضيفة من الأمراض</li>
+    </ul>
+  </div>
+</div>
+
+<!-- SECTION 7: SCIENTISTS -->
+<div id="section-scientists" class="section">
+  <div class="section-header">
+    <h2>🔬 العلماء والباحثون</h2>
+    <p>أبرز العلماء في مجال الأسرة والتنشئة الاجتماعية</p>
+    <div class="rainbow-line"></div>
+  </div>
+
+  <div class="scientist-box" style="background: var(--purple-light);">
+    <div class="scientist-avatar" style="background: var(--purple); color: #fff;">🔬</div>
+    <div>
+      <div class="scientist-name" style="color: #4527A0;">عبد الهادي الجوهري</div>
+      <div class="scientist-contrib" style="color: #311B92;">عرّف الأسرة بأنها "مؤسسة اجتماعية نبعت من ظروف الحياة ضرورة حتمية لبقاء الجنس البشري، تتحقق باجتماع كائنين لا غنى لأحدهما عن الآخر — الرجل والمرأة". يرى البعض من العلماء في الثمرات التي يحصل عليها الكائنات شرط ضروري لاستكمال مقومات الأسرة الذاتية وهذا اعتقاد خاطئ.</div>
+    </div>
+  </div>
+
+  <div class="scientist-box" style="background: var(--teal-light);">
+    <div class="scientist-avatar" style="background: var(--teal); color: #fff;">🧠</div>
+    <div>
+      <div class="scientist-name" style="color: #00695C;">وليم أ. جيبرن (W.A. Giberne)</div>
+      <div class="scientist-contrib" style="color: #004D40;">يرى أن مأساة الأسرة الحديثة تكمن في فقدانها لأغلب الوظائف التي كانت تقوم بها. الوظائف القديمة تضمنت في حد ذاتها الكثير من التنظيم للسلوك والمشاعر وتقديم الخبرة الكافية لتحقيق التطور الصحي للشخصية.</div>
+    </div>
+  </div>
+
+  <div class="scientist-box" style="background: var(--orange-light);">
+    <div class="scientist-avatar" style="background: var(--orange); color: #fff;">📊</div>
+    <div>
+      <div class="scientist-name" style="color: #E65100;">روبيرت ماكيفر (Robert MacIver)</div>
+      <div class="scientist-contrib" style="color: #BF360C;">توصل إلى نتيجة هامة: إذا فقدت الأسرة وظيفتها واحدة بعد الأخرى، فقد أصبحت رابطة أولية بين الزوج والزوجة تذكيها عاطفة بسيطة خالصة تبدأ نقية في حب الوالدين والأطفال. الأسرة المجتمع المحلي وكلما اتجهت المجتمعات نحو اتخاذ هذا الشكل الموحد نما المجتمع المحلي وكلما نما المجتمع المحلي كلما اتجهت الأسرة إلى اتخاذ هذا الشكل الموحد.</div>
+    </div>
+  </div>
+
+  <div class="scientist-box" style="background: var(--blue-light);">
+    <div class="scientist-avatar" style="background: var(--blue); color: #fff;">👨‍👩‍👧</div>
+    <div>
+      <div class="scientist-name" style="color: #0D47A1;">بول شومبار دي لوف (Paul Chombart de Lauwe)</div>
+      <div class="scientist-contrib" style="color: #01579B;">أوضح أن ظروف اكتظاظ المساكن تدفع الشباب إلى أن يبحثوا خارج المنزل عن بعض الملاهي والاهتمامات التي تعوض البيئة العائلية القاصرة، وتزداد خطورة هذا الموقف من حيث تأثيره على حياة الأبناء في عائلاتهم الخاصة، وأن المؤسسات الجمعية ما زالت إلى الآن قاصرة عن تنظيمهم عند الضرورة.</div>
+    </div>
+  </div>
+
+  <div class="scientist-box" style="background: var(--pink-light);">
+    <div class="scientist-avatar" style="background: var(--pink); color: #fff;">🔍</div>
+    <div>
+      <div class="scientist-name" style="color: #880E4F;">ليفين ومنر (Levin & Munroe)</div>
+      <div class="scientist-contrib" style="color: #6A1B4D;">وجدا أن هناك نمطين من الحاجات النفسية يشبعان وجودهم في الأسرة: النمط الأول — الحاجة إلى الحب والإعجاب والحماية. النمط الثاني — الحاجة إلى الاستقلال والمركز وإشباع الذات. رغم أنه قد يكون هناك تعارض بين هذين النمطين إلا أنه يحدث أن يصل الزوجين إلى موائمة بينهم.</div>
+    </div>
+  </div>
+
+  <div class="scientist-box" style="background: var(--yellow-light);">
+    <div class="scientist-avatar" style="background: var(--yellow); color: #333;">🧩</div>
+    <div>
+      <div class="scientist-name" style="color: #F57F17;">هاثويك (Hattwick)</div>
+      <div class="scientist-contrib" style="color: #E65100;">وجدت ارتباطاً موجباً بين التوتر الذي يشيع في جو الأسرة نتيجة لخلافات الوالدين وبين أنماط من السلوك بين الأطفال كالغيرة والأنانية والخوف والشجار وعدم الاتزان الانفعالي. وجميع هذه الأنواع السلوكية تدل على عدم توافر الأمن النفسي عند الطفل وعدم اتزانه انفعالياً.</div>
+    </div>
+  </div>
+
+  <div class="scientist-box" style="background: var(--green-light);">
+    <div class="scientist-avatar" style="background: var(--green); color: #fff;">📝</div>
+    <div>
+      <div class="scientist-name" style="color: #1B5E20;">تيرمان (Terman)</div>
+      <div class="scientist-contrib" style="color: #2E7D32;">أن أحسن وصفة للزواج السعيد هو الاتزان الانفعالي لكل من الزوجين وأن العامل الأساسي في اتزان كل من الزوجين انفعالياً، هو مدى سعادة كل منهما وكل الدراسات تؤكد على أثر العلاقة بين الوالدين في إشباع حاجة الطفل إلى الأمن النفسي وفي تكيفه الاجتماعي.</div>
+    </div>
+  </div>
+
+  <div class="scientist-box" style="background: var(--purple-light);">
+    <div class="scientist-avatar" style="background: var(--purple); color: #fff;">👶</div>
+    <div>
+      <div class="scientist-name" style="color: #4527A0;">جوزيف تأمني (Joseph T'amni)</div>
+      <div class="scientist-contrib" style="color: #311B92;">في دراسته في "مكانة الطفل صغير السن" أشار إلى كيف يحظى برعاية أبوية وخاصة رعاية الأم بالطفل في مجتمع بحثه. أكد أن الأم تصبح أكثر قرباً من الأطفال حتى أن علاقة الأم بطفلها تعد أكثر العلاقات تماسكاً داخل الأسرة.</div>
+    </div>
+  </div>
+
+  <div class="scientist-box" style="background: var(--teal-light);">
+    <div class="scientist-avatar" style="background: var(--teal); color: #fff;">📖</div>
+    <div>
+      <div class="scientist-name" style="color: #00695C;">سيرز وزملاؤه (Sears et al)</div>
+      <div class="scientist-contrib" style="color: #004D40;">في دراسة أخرى تبين أن الأمهات اللواتي يظهر نفاذ الصبر والزهق وقلة الانتباه نحو الطفل يميل أطفالهن إلى الاعتماد على الغير، وإلى قلة إظهار السلوك المعبر عن الاستقلالية. كذلك بينت الدراسة وجود علاقة ترابطية بين اعتماد الأطفال على الآخرين وبين استخدام الأهل لطريقة الحرمان من المحبة كإجراء تأديبي ولجوئهم إلى تهديد الطفل بالتخلي بالتخلي عنه.</div>
+    </div>
+  </div>
+
+  <div class="scientist-box" style="background: var(--orange-light);">
+    <div class="scientist-avatar" style="background: var(--orange); color: #fff;">🏫</div>
+    <div>
+      <div class="scientist-name" style="color: #E65100;">ماكورد وزرفاقه (Macord et al)</div>
+      <div class="scientist-contrib" style="color: #BF360C;">أشاروا في دراستهم لمجموعة من الصبيان المعتمدين على الآخرين بشكل مفر إلى تميز علاقاتهم مع الأم بالقلق، ويعرف غالبية هؤلاء بالشعور بالدونية والخوف الذي لا مبرر له فهم يعانون من رفض ولا مبالاة من قبل الأهل، ومن مقارنة مجتمعه بينهم وبين أخوتهم وبين الأخ أو الأخت موضوع المقارنة في الجانب الإيجابي.</div>
+    </div>
+  </div>
+
+  <div class="scientist-box" style="background: var(--pink-light);">
+    <div class="scientist-avatar" style="background: var(--pink); color: #fff;">🌱</div>
+    <div>
+      <div class="scientist-name" style="color: #880E4F;">نوال المسيري</div>
+      <div class="scientist-contrib" style="color: #6A1B4D;">في دراستها لحارة السكرية أشارت إلى أن الطفل بمجرد أن يبدأ في الحبو يُسمح له بذلك يسمح له باللعب في ممرالحارة بالقرب من مسكن الوالدين أو بالمنطقة القريبة من المنزل ولا خطر في ذلك فالأم تراقبه من الحين والآخر والجميع يعرفونه جيداً كما أن الأم في بعض الأحوال توصي به بعض أطفالها الكبار أو أطفال الجيران الكبار.</div>
+    </div>
+  </div>
+
+  <div class="scientist-box" style="background: var(--blue-light);">
+    <div class="scientist-avatar" style="background: var(--blue); color: #fff;">🔭</div>
+    <div>
+      <div class="scientist-name" style="color: #0D47A1;">فرويد (Freud)</div>
+      <div class="scientist-contrib" style="color: #01579B;">شجع لـ الأمهات على أن تقبل الصغير ومداعبته بحنو ولكنه حذر من المبالغة في ذلك. الحنان المبالغ فيه قد يوقظ أحاسيس الطفل بشكل مبكر، ويجعل من الصعب إرضاء حاجاته للمحبة فيما بعد. وبالرغم من شعبية هذا الاعتقاد لا يوجد ما يثبت أن التعلق القلق هو نتيجة المحبة المبالغ فيها من قبل الأهل.</div>
+    </div>
+  </div>
+
+  <div class="scientist-box" style="background: var(--green-light);">
+    <div class="scientist-avatar" style="background: var(--green); color: #fff;">🏗️</div>
+    <div>
+      <div class="scientist-name" style="color: #1B5E20;">بولي (Bowlby)</div>
+      <div class="scientist-contrib" style="color: #2E7D32;">يعتبر البعض أن أفقر المنازل أفضل من أي مؤسسة. ويذكر "بولي" أنه حتى ما يسميه الناس غالبية الناس بالأم السيئة، هي في الحقيقة أفضل من عدم وجود أم على الإطلاق. وأن الحياة الاجتماعية في الوقت الحالي قد تغير مع تغير شكل المجتمع وأثر ذلك على بناء الأسرة وفي وظائفها.</div>
+    </div>
+  </div>
+
+  <div class="scientist-box" style="background: var(--yellow-light);">
+    <div class="scientist-avatar" style="background: var(--yellow); color: #333;">🎪</div>
+    <div>
+      <div class="scientist-name" style="color: #F57F17;">جوزيف تاسني (Joseph Tasny)</div>
+      <div class="scientist-contrib" style="color: #E65100;">أشار إلى أن علاقة الوالدين بالأبناء تختلف باختلاف أعمال الأبناء، لذا عقد مقارنة بني تلك العلاقات في أعمار مختلفة، وأيضاً في جماعات مختلفة. أكد أهمية التعاون الوثيق بين الآباء والمؤسسات التعليمية في وضع البرامج والمناهج وفي التوجيه أو في علاج المشكلات النفسية.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 8: QUIZ -->
+<div id="section-quiz" class="section">
+  <div class="section-header">
+    <h2>🎯 بنك الأسئلة التفاعلي</h2>
+    <p>60 سؤالاً شاملاً — اختبر معرفتك بالفصل الثاني كاملاً!</p>
+    <div class="rainbow-line"></div>
+  </div>
+
+  <div class="quiz-tabs">
+    <button class="quiz-tab-btn active" style="background: var(--purple-light); color: #4527A0;" onclick="switchQuizTab('tf')" id="qtab-tf">✅ صح/خطأ (25)</button>
+    <button class="quiz-tab-btn" style="background: var(--teal-light); color: #00695C;" onclick="switchQuizTab('mcq')" id="qtab-mcq">🎯 اختياري (25)</button>
+    <button class="quiz-tab-btn" style="background: var(--orange-light); color: #E65100;" onclick="switchQuizTab('essay')" id="qtab-essay">📝 مقالي (10)</button>
+  </div>
+
+  <!-- TF QUIZ -->
+  <div id="qsec-tf">
+    <div class="quiz-counter">
+      <span id="tf-progress-text">المجاب: 0 / 25</span>
+      <span class="score-badge" id="tf-score">النقاط: 0</span>
+    </div>
+    <div class="progress-wrap"><div class="progress-bar" id="tf-progress-bar" style="width:0%"></div></div>
+    <div id="tf-container"></div>
+    <div class="result-box" id="tf-result">
+      <span class="result-emoji">🎉</span>
+      <h3 id="tf-result-title">أحسنت!</h3>
+      <p id="tf-result-text"></p>
+      <button class="reset-btn" onclick="resetTF()">🔄 أعد المحاولة</button>
+    </div>
+  </div>
+
+  <!-- MCQ QUIZ -->
+  <div id="qsec-mcq" class="hidden">
+    <div class="quiz-counter">
+      <span id="mcq-progress-text">المجاب: 0 / 25</span>
+      <span class="score-badge" id="mcq-score">النقاط: 0</span>
+    </div>
+    <div class="progress-wrap"><div class="progress-bar" id="mcq-progress-bar" style="width:0%"></div></div>
+    <div id="mcq-container"></div>
+    <div class="result-box" id="mcq-result">
+      <span class="result-emoji">🏆</span>
+      <h3 id="mcq-result-title">نتيجتك</h3>
+      <p id="mcq-result-text"></p>
+      <button class="reset-btn" onclick="resetMCQ()">🔄 أعد المحاولة</button>
+    </div>
+  </div>
+
+  <!-- ESSAY QUIZ -->
+  <div id="qsec-essay" class="hidden">
+    <p style="color: #666; font-size: 14px; margin-bottom: 20px; text-align: center;">اضغط على الكارت لرؤية الإجابة النموذجية 👆</p>
+    <div class="flip-grid" id="essay-container"></div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<script>
+// NAV SWITCHING
+function switchTab(tabId) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('section-' + tabId).classList.add('active');
+  const tabs = ['content','formation','functions','relations','mother','father','scientists','quiz'];
+  const idx = tabs.indexOf(tabId);
+  if(idx >= 0) document.querySelectorAll('.nav-tab')[idx].classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// ACCORDION
+function toggleAccordion(btn) {
+  const item = btn.parentElement;
+  item.classList.toggle('open');
+}
+
+// QUIZ TAB SWITCHING
+function switchQuizTab(tab) {
+  ['tf','mcq','essay'].forEach(t => {
+    document.getElementById('qsec-' + t).classList.add('hidden');
+    document.getElementById('qtab-' + t).classList.remove('active');
+  });
+  document.getElementById('qsec-' + tab).classList.remove('hidden');
+  document.getElementById('qtab-' + tab).classList.add('active');
+}
+
+// ============================
+// TF QUESTIONS DATA
+// ============================
+const tfQuestions = [
+  { q: "الأسرة نظام اجتماعي متعارف عليه منذ أقدم العصور.", a: true, exp: "صحيح — الأسرة نشأت كنتيجة طبيعية للعلاقة بين الجنسين وتطور الحياة الاجتماعية." },
+  { q: "تُسمى الأسرة المكونة من الأب والأم والأبناء فقط 'الأسرة الممتدة'.", a: false, exp: "خطأ — تُسمى الأسرة البسيطة أو النووية (Simple Family)، أما الممتدة فتشمل الأجداد والأعمام." },
+  { q: "المهر هو العنصر الجوهري للتمييز بين الزواج الشرعي وغير الشرعي.", a: true, exp: "صحيح — المهر في المجتمعات التقليدية يُعتبر الوسيلة الموضوعية الوحيدة لقيام العلاقة الزوجية الشرعية." },
+  { q: "الوظيفة البيولوجية للأسرة هي الأقل أهمية من بين وظائفها.", a: false, exp: "خطأ — هي الأهم، وتشمل الإنجاب والتناسل وحفظ النوع من الانقراض." },
+  { q: "أسلوب الرفض الوالدي يؤدي إلى الشعور بالوحدة والعدائية وعدم الأمن.", a: true, exp: "صحيح — الرفض يولد انعدام الأمن والعزلة ومحاولة جذب الانتباه بصورة سلبية." },
+  { q: "نظام تعدد الزوجات محظور في الإسلام تماماً.", a: false, exp: "خطأ — الإسلام يبيح تعدد الزوجات لكنه نادر الانتشار بين المسلمين في نطاق ضيق." },
+  { q: "الأسرة البديلة تشمل ملاجئ الأيتام وقرى الأطفال SOS.", a: true, exp: "صحيح — الأسرة البديلة تضم هذه المؤسسات وتتميز بضعف الروابط بين أفرادها." },
+  { q: "يرى 'وليم جيبرن' أن الأسرة الحديثة اكتسبت وظائف جديدة لم تكن موجودة من قبل.", a: false, exp: "خطأ — بل يرى أن مأساة الأسرة الحديثة تكمن في فقدانها لأغلب وظائفها التقليدية." },
+  { q: "التدليل الزائد يؤدي إلى الأنانية وعدم القدرة على تحمل الإحباط.", a: true, exp: "صحيح — أسلوب الحماية الزائدة (التدليل) يؤدي إلى الأنانية والإفراط في الحاجة لانتباه الآخرين." },
+  { q: "نظام تعدد الأزواج (Polyandry) هو أكثر أنظمة الزواج انتشاراً.", a: false, exp: "خطأ — هو نادر الوجود، أما الأكثر انتشاراً فهو نظام الزواج الواحدي (Monogamy)." },
+  { q: "الأطفال المحرومون من رعاية والديهم يحققون نتائج أفضل في اختبارات الذكاء.", a: false, exp: "خطأ — الحرمان يؤدي إلى درجات ضعيفة في اختبارات الذكاء وتحصيل دراسي متدني." },
+  { q: "الجو الأسري الهادئ المشبع بالحب والتعاطف عامل هام في تكوين الشخصية المتزنة.", a: true, exp: "صحيح — الدراسات أكدت أن الجو الأسري المستقر يساعد على بناء شخصية سوية متزنة." },
+  { q: "في المجتمعات البدائية يُعدّ 'خطف العروس' الصورة الأولى للزواج.", a: true, exp: "صحيح — اعتبر بعض العلماء الاجتماعيين طريقة الخطف الصورة الأولى للزواج التي تطورت منها الطرق الأخرى." },
+  { q: "الأسرة البسيطة (Simple Family) تنتشر بشكل رئيسي في المجتمعات الريفية.", a: false, exp: "خطأ — تنتشر بقوة في الدول الصناعية، أما الريفية فتنتشر بها الأسرة الممتدة." },
+  { q: "يرى 'تيرمان' أن الاتزان الانفعالي للزوجين هو العامل الأساسي لسعادة الزواج.", a: true, exp: "صحيح — وجد تيرمان أن مدى سعادة كل من الزوجين يعتمد على اتزانهما انفعالياً." },
+  { q: "الأمومة القوية والإفراط في حماية الطفل ظاهرة نادرة في المجتمعات العربية.", a: false, exp: "خطأ — هي ظاهرة واسعة الانتشار في المجتمعات العربية خاصة إذا كان الطفل ذكراً." },
+  { q: "مشروع الأسر المضيفة في مصر يشرف عليه الصندوق الاجتماعي للتنمية.", a: true, exp: "صحيح — تقوم الجمعية المصرية بتنفيذ هذا المشروع بتمويل من الصندوق الاجتماعي للتنمية." },
+  { q: "الطلاق يؤدي إلى عدم الشعور بالأمن والعزلة عند الطفل.", a: true, exp: "صحيح — الطلاق من المؤثرات السلبية الكبيرة على نمو الطفل النفسي والاجتماعي." },
+  { q: "الوظيفة الاقتصادية للأسرة تحولت من وظيفة استهلاك إلى وظيفة إنتاج.", a: false, exp: "خطأ — العكس صحيح، تحولت من وظيفة إنتاج إلى وظيفة استهلاك مع ظهور المدنية." },
+  { q: "الزواج العزائي (Levireate Marriage) هو نظام ميراث زوجة الأخ.", a: true, exp: "صحيح — في بعض المجتمعات يرث الرجل زوجة أخيه إذا مات ذلك الأخ." },
+  { q: "نمط الخوف المفرط (Phobia) عند الطفل نتيجة لاضطراب التعلق بينه وبين الأم.", a: true, exp: "صحيح — يرى الباحثون أن الخوف المفرط يكون نتيجة لاضطراب التعلق بين الطفل وأمه." },
+  { q: "الأسرة الممتدة تتميز عن البسيطة بضعف الروابط بين أعضائها.", a: false, exp: "خطأ — الأسرة البسيطة هي التي تتميز بقوة الروابط، أما الممتدة فمن مساوئها تدخل الأجداد والأعمام." },
+  { q: "توصل 'روبيرت ماكيفر' إلى أن الأسرة أصبحت رابطة عاطفية بسيطة.", a: true, exp: "صحيح — خلص إلى أن الأسرة الحديثة بعد فقد وظائفها أصبحت رابطة أولية بين الزوجين تذكيها عاطفة نقية." },
+  { q: "الأطفال المحرومون من الرعاية الوالدية يكونون أكثر اعتماداً على الذات.", a: false, exp: "خطأ — هم أكثر اعتماداً على الآخرين وأقل استقلالية وأقل توافقاً اجتماعياً." },
+  { q: "الفرق الرئيسي بين الخوف والقلق عند الطفل أن القلق يستجيب له بالهياج.", a: false, exp: "خطأ — القلق يستجيب له الطفل غالباً بالحزن والقلق عند الانفصال عن الأم، أما الهياج فعند الطفل في البيئة المضطربة." }
+];
+
+// ============================
+// MCQ QUESTIONS DATA
+// ============================
+const mcqQuestions = [
+  { q: "أي من التعريفات التالية قدمه 'قاموس علم الاجتماع' للأسرة؟", opts: ["وحدة اجتماعية تهدف للمحافظة على النوع", "جماعة بيولوجية نظامية من رجل وامرأة وأبناء", "مؤسسة اجتماعية نبعت من ضرورات الحياة", "مجموعة أفراد تكون لنفسها استقلالاً اقتصادياً"], a: 1 },
+  { q: "ما هي الوظيفة التي تحتكرها الأسرة دون أي مؤسسة أخرى؟", opts: ["التعليم", "الحماية", "الإنجاب", "الترفيه"], a: 2 },
+  { q: "ما الذي يؤدي إليه 'أسلوب التسلط' في تربية الطفل؟", opts: ["الأنانية والاعتمادية", "الاستسلام ونقص المبادأة", "الخوف والعدوانية", "عدم الأمن والعزلة"], a: 1 },
+  { q: "في أي مجتمعات تنتشر الأسرة الممتدة بصورة رئيسية؟", opts: ["المجتمعات الصناعية المتقدمة", "المجتمعات الريفية", "المجتمعات الحضرية الكبرى", "مجتمعات المهاجرين"], a: 1 },
+  { q: "ما الذي قدمه 'ليفين ومنر' في أبحاثهما؟", opts: ["تعريف الأسرة", "أنماط الحاجات النفسية للزوجين", "تصنيف أنواع الأسر", "نظام المحارم الزوجية"], a: 1 },
+  { q: "أسرة 'Poly Gamous Family' تعني:", opts: ["الأسرة النووية", "الأسرة الممتدة", "الأسرة البديلة", "أسرة الرجل المتزاوج"], a: 3 },
+  { q: "ما هو نظام 'Levireate Marriage'؟", opts: ["زواج الأخوة من زوجة واحدة", "ميراث زوجة الأخ المتوفى", "خطف العروس من قبيلة أخرى", "الزواج عن طريق الخاطبة"], a: 1 },
+  { q: "ما الذي يقول به العلماء الأمريكيون في تعريف الأسرة؟", opts: ["كل وحدة تضم رجلاً وامرأة وأبناء", "كل مؤسسة اجتماعية ترعى الأطفال", "كل وحدة اجتماعية تكون لنفسها استقلالاً اقتصادياً", "كل جماعة تتشارك المسكن والطعام"], a: 2 },
+  { q: "وجد 'هاثويك' ارتباطاً بين خلافات الوالدين وأي سلوك عند الأطفال؟", opts: ["الاستقلالية والمبادأة", "الغيرة والأنانية والخوف وعدم الاتزان", "الإبداع والتفوق الدراسي", "الانعزال والصمت"], a: 1 },
+  { q: "ما هو مشروع 'الأسر المضيفة' في مصر؟", opts: ["إيداع الأطفال في دور الأيتام", "رعاية أطفال ما قبل المدرسة في بيوت أسر متطوعة", "تعليم الأمهات مهارات التربية", "توفير مساكن للأسر الفقيرة"], a: 1 },
+  { q: "ما الفرق الجوهري بين الأسرة البسيطة والأسرة الممتدة؟", opts: ["عدد الأطفال فقط", "طريقة اختيار الزوج", "التكوين: البسيطة أبوان وأبناء، الممتدة تضم أجياراً أخرى", "المستوى الاقتصادي"], a: 2 },
+  { q: "يرى 'فرويد' أن المبالغة في الحنان على الطفل:", opts: ["تقوي شخصيته واستقلاليته", "تعوق إشباع حاجاته للمحبة مستقبلاً", "تزيد ثقته بنفسه", "ليس لها أي أثر"], a: 1 },
+  { q: "أي نظام زواج يطبق في قبيلة 'مركزيان' في بوليفيا؟", opts: ["تعدد الزوجات", "الزواج الواحدي", "تعدد الأزواج (Polyandry)", "الزواج العزائي"], a: 2 },
+  { q: "ما الوظيفة التي وصفها 'تيرمان' بأن أحسن وصفة لها الاتزان الانفعالي؟", opts: ["التربية", "الزواج السعيد", "العمل المشترك", "التوافق الاجتماعي"], a: 1 },
+  { q: "ما الذي أوضحه 'بول شومبار دي لوف' عن اكتظاظ المساكن؟", opts: ["أنه يعزز الروابط الأسرية", "يدفع الشباب للبحث خارج المنزل عن ملاهٍ تعوض البيئة القاصرة", "أنه ليس له تأثير على تربية الأبناء", "يحسن الاقتصاد الأسري"], a: 1 },
+  { q: "من كتب في مجال الأسرة والمجتمع: 'مدخل لدراسة المجتمع'؟", opts: ["أحمد زكي بدوي", "عبد الهادي الجوهري", "محمود محمد الجوهري", "جمال مجدي حسنين"], a: 1 },
+  { q: "ما الحاجة التي يسعى الطفل لإشباعها عبر 'القلق'؟", opts: ["الطعام والشراب", "الأمان والتعلق بشخص موثوق", "الاستقلالية والحرية", "التفوق الدراسي"], a: 1 },
+  { q: "ما أحد مميزات نظام الزواج الواحدي (Monogamy)؟", opts: ["انخفاض الأعباء الاقتصادية", "الاهتمام الشديد بالأطفال وقوة العلاقة", "انتشاره في المجتمعات البدائية فقط", "ضعف الروابط بين الزوجين"], a: 1 },
+  { q: "ما هو النظام الذي أشار إليه 'بولي' بأن أفقر المنازل أفضل منه للطفل؟", opts: ["المدرسة الداخلية", "الروضة والحضانة", "المؤسسات الإيوائية", "الأسرة الممتدة"], a: 2 },
+  { q: "وفق دراسة 'سيرز وزملاؤه'، ما الذي يرتبط باعتماد الأطفال على الآخرين؟", opts: ["الدلع الزائد من الأم", "استخدام الأهل لأسلوب الحرمان من المحبة كتأديب", "الحضانة المبكرة", "التعليم المتأخر"], a: 1 },
+  { q: "ما الظاهرة السلوكية التي تنشأ عند فشل الطفل في بناء علاقة آمنة مع الأم؟", opts: ["الاستقلالية المفرطة", "سلوك القلق — التعلق غير الآمن", "الانعزال التام", "التفوق الدراسي"], a: 1 },
+  { q: "ما عدد الأطفال الذين يمكن للأسرة المضيفة رعايتهم كحد أقصى بالإضافة للطفل المستضاف؟", opts: ["طفل واحد", "طفلان", "ثلاثة أطفال", "خمسة أطفال"], a: 2 },
+  { q: "دراسة 'جوزيف تأمني' في مكانة الطفل صغير السن أكدت أن:", opts: ["الأب أكثر رعاية للطفل من الأم", "علاقة الأم بطفلها أكثر العلاقات تماسكاً", "الجد يلعب الدور الأهم في الرعاية", "الأشقاء أكثر تأثيراً من الوالدين"], a: 1 },
+  { q: "ما نوع الأسرة التي تتميز بضعف الروابط بين أفرادها بشكل واضح؟", opts: ["الأسرة البسيطة", "الأسرة الممتدة", "الأسرة البديلة", "الأسرة النووية"], a: 2 },
+  { q: "وظيفة 'منح المكانة' تعني أن أعضاء الأسرة:", opts: ["يكتسبون مهاراتهم من الأسرة", "يستمدون مكانتهم الاجتماعية من مكانة أسرهم", "يتلقون التعليم داخل الأسرة", "يرثون الممتلكات من الأسرة"], a: 1 }
+];
+
+// ============================
+// ESSAY QUESTIONS DATA
+// ============================
+const essayQuestions = [
+  {
+    q: "عرّف الأسرة من منظور علم الاجتماع مستعيناً بأكثر من تعريف واحد.",
+    a: "الأسرة من منظور قاموس علم الاجتماع: جماعة بيولوجية نظامية من رجل وامرأة تقوم بينهما روابط زواجية وأبناء. ومن منظور معجم العلوم الاجتماعية: الوحدة الاجتماعية الأولى التي تهدف للمحافظة على النوع الإنساني وتقوم على القواعد التي تقررها المجتمعات — وهي نواة المجتمع وأساس جميع النظم. وعند الجوهري: مؤسسة اجتماعية نبعت من ضرورات الحياة لبقاء الجنس البشري.",
+    color: "purple", bgColor: "#EDE7F6", textColor: "#4527A0"
+  },
+  {
+    q: "اشرح أثر العلاقة بين الوالدين على شخصية الطفل.",
+    a: "كلما كانت العلاقة الزوجية منسجمة أدى ذلك إلى جو يساعد الطفل على نمو شخصية متكاملة ومتزنة. أما الخلافات والمشاحنات فتؤثر سلباً وتُشعر الطفل بعدم الأمن والتوتر. وجد 'هاثويك' ارتباطاً موجباً بين التوتر الأسري ونشوء سلوكيات سلبية كالغيرة والأنانية والخوف وعدم الاتزان. أكد 'تيرمان' أن الاتزان الانفعالي للزوجين هو أحسن وصفة للزواج السعيد.",
+    color: "teal", bgColor: "#E0F7FA", textColor: "#00695C"
+  },
+  {
+    q: "ناقش وظائف المهر في المجتمعات التقليدية.",
+    a: "للمهر ثلاث وظائف: أولاً: هو الوسيلة الموضوعية الوحيدة لقيام علاقة زوجية شرعية يعترف بها المجتمع ويعطي الأولاد مركزهم الاجتماعي. ثانياً: نوع من التعويض الذي يقدمه عائلة الزوج لعائلة الزوجة عن حقوقهم على ابنتهم. ثالثاً: المهر الواحد ينتقل من عائلة لأخرى ومن عشيرة لأخرى ليتم زيجات متعددة، فيربط أعداداً كبيرة من العائلات بروابط المصاهرة وما يتبعها من حقوق واجبات.",
+    color: "orange", bgColor: "#FFF3E0", textColor: "#E65100"
+  },
+  {
+    q: "اشرح التأثير المتبادل بين الطفل وأمه في مرحلة الطفولة المبكرة.",
+    a: "هناك تفاعل ثنائي الاتجاه: تأثير الطفل على الأم: يؤثر للحفاظ على بقائه — بكاؤه يثير انتباه الأبوين، ابتسامته تشعرهما بانتمائه للجماعة البشرية، ومظهر الطفولة يثير دافع الحماية. تأثير الأم على الطفل: يحتاج لدفء العاطفة والثبات، فإذا استجابت الأم لحاجاته تتكون علاقة ثقة وحب وأمن. إذا لم تستطع تكوين هذه العلاقة نشأت علاقات نفور وسلبية وفقد الطفل الثقة بمن حوله.",
+    color: "blue", bgColor: "#E3F2FD", textColor: "#0D47A1"
+  },
+  {
+    q: "اذكر المشكلات التي تواجه الأمومة في العصر الحديث.",
+    a: "أبرز المشكلات: ١- المرأة العاملة: يمزقها بين الأدوار المنزلية والعملية مما يسبب ضغطاً وإرهاقاً. ٢- سوء الأحوال السكنية: مساكن ضيقة تضطر الأطفال للعيش في حجرة واحدة. ٣- الفقر وسوء التغذية: يؤثر على الصحة الجسدية والنفسية. ٤- جهل الأمهات والآباء بمطالب النمو. ٥- عدم ملائمة البيت لمتطلبات الطفولة. ٦- اتساع نطاق العمالة يجعل الأم تترك طفلاً وحيداً أو للجيران. ٧- المرأة الريفية تعاني من الأمية.",
+    color: "pink", bgColor: "#FCE4EC", textColor: "#880E4F"
+  },
+  {
+    q: "ناقش أنواع الأسر من حيث عدد الأفراد وطبيعة التكوين.",
+    a: "أولاً — حسب عدد الأفراد: ١) الأسرة البسيطة: أب وأم وأبناء (2-3)، تنتشر في الدول الصناعية. ٢) الأسرة المركبة الممتدة: تضم أجداداً وأعماماً وأخوالاً، تنتشر في الريف. ٣) أسرة الرجل المتزاوج: يعيش زوجات الرجل معاً. ثانياً — حسب طبيعة التكوين: ١) الطبيعية: عبر الزواج والإنجاب — هي الأسرة البسيطة المركبة. ٢) البديلة: ملاجئ الأيتام وقرى SOS ودور الأحداث التي تخصصها الدولة.",
+    color: "green", bgColor: "#E8F5E9", textColor: "#1B5E20"
+  },
+  {
+    q: "اشرح آثار الحماية الزائدة والتدليل على شخصية الطفل.",
+    a: "الحماية الزائدة (التدليل) تؤدي إلى: الأنانية وعدم القدرة على تحمل الإحباط، رفض السلطة وعدم الشعور بالمسئولية، والإفراط في الحاجة لانتباه الآخرين. الحماية الزائدة (التسلط) تؤدي إلى: الاستسلام وعدم الشعور بالكفاءة، نقص في المبادأة، والميل للاعتماد الكلي السلبي على الآخرين. الأمومة القوية تحاصر الطفل داخل دائرة محبة مطلقة لا تسهل انطلاقته لبناء علاقاته وتعرقل تنمية استقلاليته وثقته بنفسه.",
+    color: "purple", bgColor: "#EDE7F6", textColor: "#4527A0"
+  },
+  {
+    q: "ناقش الوظيفة الاجتماعية للأسرة وتأثيرها على التنشئة.",
+    a: "الأسرة كانت ولا تزال أقوى سلاح يستخدمه المجتمع في عملية التنشئة الاجتماعية ونقل التراث من جيل لجيل. يتعلم الفرد الامتثال لمطالب المجتمع والإندماج في ثقافته وتقاليده. الدراسات أثبتت أن تأثير الأسرة عميق وخطير يتضاءل دونه أثر أي منظمة اجتماعية أخرى في تشكيل الشخصيات خاصة في الرضاعة والطفولة المبكرة. يتوقف أثرها على وضعها الاجتماعي والاقتصادي ومستواها الثقافي وحجمها وتماسكها واستقرارها العاطفي.",
+    color: "teal", bgColor: "#E0F7FA", textColor: "#00695C"
+  },
+  {
+    q: "ما هي أبرز آثار حرمان الأطفال من الرعاية الوالدية وفق الدراسات؟",
+    a: "أثبتت دراسات متعددة في مختلف البلدان أن الحرمان من الوالدين يؤدي إلى: ١- درجات ضعيفة في اختبارات الذكاء وتحصيل دراسي متدني. ٢- عدم القدرة على علاقات مؤثرة مع الآخرين. ٣- اضطرابات سلوكية في شكل قلق ومخاوف. ٤- أنماط سلوك غير ناضج. ٥- اعتماد أكثر على الآخرين. ٦- أقل توافقاً شخصياً واجتماعياً من أقرانهم ذوي الأسر الطبيعية. ٧- كثير من الأحداث الجانحين تعود جذورهم لعلاقات مضطربة نتيجة حرمان من رعاية والدية.",
+    color: "orange", bgColor: "#FFF3E0", textColor: "#E65100"
+  },
+  {
+    q: "اشرح مشروع الأسر المضيفة في مصر — أهدافه وشروطه والجهة المشرفة.",
+    a: "المشروع: أقامته وزارة الشئون الاجتماعية ونفذته الجمعية المصرية بتمويل من الصندوق الاجتماعي للتنمية. الأهداف: رعاية أطفال ما قبل المدرسة لأبناء الأمهات العاملات، توفير فرص بديلة لمن لم تستوعبهم دور الحضانة، زيادة دخل الأسر المضيفة. شروط الأسر المضيفة: الرغبة والاستعداد، ملائمة المسكن، التأكد من حسن السلوك الخلقي والنفسي، عدم تجاوز ثلاثة أطفال في سن ما قبل المدرسة إضافة للمستضاف، سلامة أطفال الأسرة من الأمراض.",
+    color: "green", bgColor: "#E8F5E9", textColor: "#1B5E20"
+  }
+];
+
+// ============================
+// QUIZ STATE
+// ============================
+let tfState = { answered: 0, correct: 0 };
+let mcqState = { answered: 0, correct: 0 };
+
+// ============================
+// RENDER TF
+// ============================
+function renderTF() {
+  const container = document.getElementById('tf-container');
+  container.innerHTML = '';
+  tfQuestions.forEach((q, i) => {
+    const colors = ['#EDE7F6','#E0F7FA','#FFF3E0','#E3F2FD','#FCE4EC'];
+    const bg = colors[i % colors.length];
+    container.innerHTML += `
+      <div class="tf-card" id="tf-card-${i}" style="border-top: 4px solid ${['#7C4DFF','#00BFA5','#FF6F00','#1565C0','#E91E8C'][i%5]};">
+        <div class="q-num">سؤال ${i+1} من 25</div>
+        <div class="q-text">${q.q}</div>
+        <div class="tf-buttons">
+          <button class="tf-btn true-btn" onclick="answerTF(${i}, true)">✅ صحيح</button>
+          <button class="tf-btn false-btn" onclick="answerTF(${i}, false)">❌ خطأ</button>
+        </div>
+        <div class="answer-reveal" id="tf-reveal-${i}"></div>
+      </div>`;
+  });
+}
+
+function answerTF(idx, userAnswer) {
+  const q = tfQuestions[idx];
+  const trueBtn = document.querySelectorAll(`#tf-card-${idx} .true-btn`)[0];
+  const falseBtn = document.querySelectorAll(`#tf-card-${idx} .false-btn`)[0];
+  const reveal = document.getElementById(`tf-reveal-${idx}`);
+  
+  if (trueBtn.disabled) return;
+  trueBtn.disabled = true; falseBtn.disabled = true;
+  trueBtn.classList.add('disabled'); falseBtn.classList.add('disabled');
+  
+  const correct = userAnswer === q.a;
+  if (userAnswer === true) {
+    trueBtn.classList.add(correct ? 'selected-correct' : 'selected-wrong');
+  } else {
+    falseBtn.classList.add(correct ? 'selected-correct' : 'selected-wrong');
+  }
+  
+  reveal.classList.add('show', correct ? 'correct' : 'wrong');
+  reveal.textContent = (correct ? '✅ إجابة صحيحة! ' : '❌ إجابة خاطئة. ') + q.exp;
+  
+  tfState.answered++;
+  if (correct) tfState.correct++;
+  
+  document.getElementById('tf-progress-text').textContent = `المجاب: ${tfState.answered} / 25`;
+  document.getElementById('tf-score').textContent = `النقاط: ${tfState.correct}`;
+  document.getElementById('tf-progress-bar').style.width = (tfState.answered / 25 * 100) + '%';
+  
+  if (tfState.answered === 25) {
+    const pct = Math.round(tfState.correct / 25 * 100);
+    const result = document.getElementById('tf-result');
+    document.getElementById('tf-result-title').textContent = pct >= 80 ? '🌟 ممتاز!' : pct >= 60 ? '👍 جيد!' : '💪 حاول مرة أخرى!';
+    document.getElementById('tf-result-text').textContent = `أجبت بشكل صحيح على ${tfState.correct} من 25 سؤالاً (${pct}%)`;
+    result.classList.add('show');
+  }
+}
+
+function resetTF() {
+  tfState = { answered: 0, correct: 0 };
+  document.getElementById('tf-progress-text').textContent = 'المجاب: 0 / 25';
+  document.getElementById('tf-score').textContent = 'النقاط: 0';
+  document.getElementById('tf-progress-bar').style.width = '0%';
+  document.getElementById('tf-result').classList.remove('show');
+  renderTF();
+}
+
+// ============================
+// RENDER MCQ
+// ============================
+function renderMCQ() {
+  const container = document.getElementById('mcq-container');
+  container.innerHTML = '';
+  const colors = [
+    {bg:'#EDE7F6',border:'#7C4DFF'},{bg:'#E0F7FA',border:'#00BFA5'},{bg:'#FFF3E0',border:'#FF6F00'},
+    {bg:'#E3F2FD',border:'#1565C0'},{bg:'#FCE4EC',border:'#E91E8C'}
+  ];
+  mcqQuestions.forEach((q, i) => {
+    const c = colors[i % colors.length];
+    const opts = q.opts.map((opt, j) => `
+      <button class="mcq-option" onclick="answerMCQ(${i}, ${j})" id="mcq-opt-${i}-${j}">${['أ','ب','ج','د'][j]}) ${opt}</button>
+    `).join('');
+    container.innerHTML += `
+      <div class="mcq-card" style="border-top: 4px solid ${c.border};">
+        <div class="q-num" style="color:${c.border};">سؤال ${i+1} من 25</div>
+        <div class="q-text" style="font-size:16px;font-weight:700;margin-bottom:0;">${q.q}</div>
+        <div class="mcq-options">${opts}</div>
+        <div class="answer-reveal" id="mcq-reveal-${i}"></div>
+      </div>`;
+  });
+}
+
+function answerMCQ(qIdx, optIdx) {
+  const q = mcqQuestions[qIdx];
+  const opts = document.querySelectorAll(`[id^="mcq-opt-${qIdx}-"]`);
+  if (opts[0].disabled) return;
+  opts.forEach(o => { o.disabled = true; o.classList.add('disabled'); });
+  
+  const correct = optIdx === q.a;
+  opts[optIdx].classList.add(correct ? 'correct' : 'wrong');
+  if (!correct) opts[q.a].classList.add('correct');
+  
+  const reveal = document.getElementById(`mcq-reveal-${qIdx}`);
+  reveal.classList.add('show', correct ? 'correct' : 'wrong');
+  reveal.textContent = correct ? '✅ إجابة صحيحة!' : `❌ الإجابة الصحيحة: ${['أ','ب','ج','د'][q.a]}) ${q.opts[q.a]}`;
+  
+  mcqState.answered++;
+  if (correct) mcqState.correct++;
+  
+  document.getElementById('mcq-progress-text').textContent = `المجاب: ${mcqState.answered} / 25`;
+  document.getElementById('mcq-score').textContent = `النقاط: ${mcqState.correct}`;
+  document.getElementById('mcq-progress-bar').style.width = (mcqState.answered / 25 * 100) + '%';
+  
+  if (mcqState.answered === 25) {
+    const pct = Math.round(mcqState.correct / 25 * 100);
+    const result = document.getElementById('mcq-result');
+    document.getElementById('mcq-result-title').textContent = pct >= 80 ? '🏆 ممتاز جداً!' : pct >= 60 ? '👍 جيد!' : '💪 راجع الدرس وحاول مجدداً!';
+    document.getElementById('mcq-result-text').textContent = `أجبت بشكل صحيح على ${mcqState.correct} من 25 سؤالاً (${pct}%)`;
+    result.classList.add('show');
+  }
+}
+
+function resetMCQ() {
+  mcqState = { answered: 0, correct: 0 };
+  document.getElementById('mcq-progress-text').textContent = 'المجاب: 0 / 25';
+  document.getElementById('mcq-score').textContent = 'النقاط: 0';
+  document.getElementById('mcq-progress-bar').style.width = '0%';
+  document.getElementById('mcq-result').classList.remove('show');
+  renderMCQ();
+}
+
+// ============================
+// RENDER ESSAY FLIP CARDS
+// ============================
+function renderEssay() {
+  const container = document.getElementById('essay-container');
+  container.innerHTML = '';
+  essayQuestions.forEach((q, i) => {
+    container.innerHTML += `
+      <div class="flip-card" onclick="flipCard(this)">
+        <div class="flip-card-inner">
+          <div class="flip-front" style="background:${q.bgColor};">
+            <div class="q-label" style="color:${q.textColor};">سؤال مقالي ${i+1}</div>
+            <h4 style="color:${q.textColor};">${q.q}</h4>
+            <div class="flip-hint" style="color:${q.textColor};">اضغط لرؤية الإجابة النموذجية 👆</div>
+          </div>
+          <div class="flip-back" style="background:${q.bgColor};">
+            <h4 style="color:${q.textColor};">✅ الإجابة النموذجية:</h4>
+            <p style="color:${q.textColor};overflow-y:auto;max-height:160px;">${q.a}</p>
+          </div>
+        </div>
+      </div>`;
+  });
+}
+
+function flipCard(card) {
+  card.classList.toggle('flipped');
+}
+
+// INIT
+renderTF();
+renderMCQ();
+renderEssay();
+</script>
+</body>
+</html>
